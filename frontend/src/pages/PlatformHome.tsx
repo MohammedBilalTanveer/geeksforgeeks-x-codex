@@ -82,12 +82,12 @@ function Hero() {
     <section className="relative isolate flex min-h-[640px] items-center overflow-hidden bg-brand-night pb-28 pt-20 sm:pb-20 sm:min-h-[min(100svh,860px)] sm:pt-32" aria-labelledby="hero-title" aria-describedby="hero-video-note">
       <HeroOverviewVideo />
       {/* contrast for the text: dark on the left and at the bottom, the footage stays visible on the right */}
-      <div className="pointer-events-none absolute inset-0 -z-0 bg-gradient-to-r from-brand-night via-brand-night/80 to-brand-night/10" aria-hidden />
+      <div className="pointer-events-none absolute inset-0 -z-0 bg-gradient-to-r from-brand-night via-brand-night/80 to-brand-night/60 lg:to-brand-night/10" aria-hidden />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-brand-night to-transparent" aria-hidden />
 
       <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex max-w-xl flex-col sm:block">
-          <p className="eyebrow flex items-center gap-2 text-brand-cyan">
+          <p className="eyebrow flex items-center gap-2 pr-12 text-brand-cyan sm:pr-0">
             <span className="h-1.5 w-1.5 rounded-full bg-brand-cyan" aria-hidden /> Voice-first immersive learning
           </p>
           <h1 id="hero-title" className="mt-3 text-[2rem] font-extrabold sm:mt-5 leading-[1.08] tracking-tight text-white sm:text-5xl xl:text-[3.6rem]">
@@ -112,7 +112,7 @@ function Hero() {
           </p>
         </div>
       </div>
-      <p id="hero-video-note" className="absolute bottom-5 left-4 right-4 max-w-xl text-xs text-white/75 sm:left-6 lg:left-8">
+      <p id="hero-video-note" className="sr-only">
         Background video, recorded in SEEKHSCAPE, no sound: the Science Lab, Mohenjo-daro, Giza, inside the Great Pyramid and a Ganga field trip.
       </p>
     </section>

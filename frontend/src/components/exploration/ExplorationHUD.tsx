@@ -331,7 +331,7 @@ export function ExplorationHUD({ def, interactables, inspect, objective, visited
               <button className="btn-world" onClick={() => lockControl.request()} autoFocus>
                 <Play size={16} aria-hidden /> Resume exploring
               </button>
-              <button className="btn-shell" onClick={() => goTo(def.spawn.pos, def.spawn.yaw, "safe starting point")}>
+              <button className="btn-shell" onClick={() => goTo(def.spawn.pos, def.spawn.yaw, "safe starting point", def.spawn.pitch)}>
                 <RotateCcw size={16} aria-hidden /> Return to safe start
               </button>
             </div>

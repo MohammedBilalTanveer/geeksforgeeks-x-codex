@@ -379,12 +379,12 @@ export function WelcomePanel() {
           </div>
         </div>
       ) : (
-        <ul className="-mx-1 mt-2 flex gap-2 overflow-x-auto px-1 py-1 lg:flex-wrap lg:overflow-visible" aria-label="Quick start">
+        <ul className="mt-2 grid grid-cols-2 gap-2 py-1 sm:grid-cols-4 lg:grid-cols-2" aria-label="Quick start">
           {CHIPS.map((x) => (
             <li key={x.label}>
               <button
                 type="button"
-                className={`${chipOff} whitespace-nowrap`}
+                className={`${chipOff} w-full justify-center text-center`}
                 disabled={busy}
                 onClick={() => {
                   if (!x.prefix) return say("I want to learn about ancient Egypt");

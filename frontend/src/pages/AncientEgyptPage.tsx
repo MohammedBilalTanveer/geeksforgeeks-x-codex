@@ -249,7 +249,7 @@ export default function AncientEgyptPage() {
     const w = PYRAMID_WORLD.waypoints.find((x) => x.id === id || (id === "ante" && x.id === "gallery-top"));
     if (!w) return;
     const st = useExploration.getState();
-    st.goTo(w.pos, w.yaw);
+    st.goTo(w.pos, w.yaw, w.pitch);
     st.inspect(null);
     st.setMode("explore");
     st.say(`Moved to: ${w.label}`);

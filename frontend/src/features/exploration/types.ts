@@ -37,7 +37,7 @@ export interface WorldDef {
   title: string;
   /** Spoken and shown on entry. */
   intro: string;
-  spawn: { pos: V3; yaw: number };
+  spawn: Pick<Waypoint, "pos" | "yaw" | "pitch">;
   player?: Partial<PlayerConfig>;
   waypoints: Waypoint[];
   /** Third-person view is offered only where there is room for it. */

@@ -41,7 +41,7 @@ function PlayerController() {
   const { camera, gl } = useThree();
   const cfg = useMemo<PlayerConfig>(() => ({ ...DEFAULT_PLAYER, ...def.player }), [def]);
   const player = useRef(makePlayer(def.spawn.pos, cfg));
-  const look = useRef({ yaw: yawToRad(def.spawn.yaw), pitch: 0 });
+  const look = useRef({ yaw: yawToRad(def.spawn.yaw), pitch: def.spawn.pitch ?? 0 });
   const keys = useRef(new Set<string>());
   const drag = useRef<{ x: number; y: number; moved: number; id: number } | null>(null);
   const safe = useRef(new THREE.Vector3(...def.spawn.pos));
@@ -159,7 +159,7 @@ function PlayerController() {
         else if (s.closeUp) useExploration.setState({ closeUp: false });
         else interact();
       } else if (e.code === "KeyR" && !e.repeat) {
-        s.goTo(def.spawn.pos, def.spawn.yaw);
+        s.goTo(def.spawn.pos, def.spawn.yaw, def.spawn.pitch);
         s.say("Returned to the safe starting point.");
       } else if (e.code === "KeyV" && !e.repeat && def.thirdPerson) s.setPref({ thirdPerson: !s.thirdPerson });
       else if (e.code === "KeyQ") look.current.yaw += 0.12;
