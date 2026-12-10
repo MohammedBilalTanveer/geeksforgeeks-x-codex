@@ -1,0 +1,1723 @@
+{
+ "topics": [
+  {
+   "id": "science.electricity",
+   "title": "Electricity Lab",
+   "subject": "science",
+   "module": "electricity",
+   "route": "/science/electricity",
+   "status": "available",
+   "world_id": "science-lab",
+   "tour_id": "lab_intro",
+   "start_waypoint": "electricity",
+   "aliases": [
+    "electricity",
+    "electricity lab",
+    "electric circuit",
+    "circuit",
+    "circuits",
+    "bulb",
+    "battery",
+    "how a circuit works",
+    "closed circuit",
+    "bijli",
+    "science lab",
+    "lab",
+    "the lab",
+    "electrical circuit",
+    "bijli ka circuit",
+    "बिजली",
+    "विद्युत",
+    "परिपथ",
+    "सर्किट",
+    "विद्युत परिपथ",
+    "ವಿದ್ಯುತ್",
+    "ಸರ್ಕ್ಯೂಟ್",
+    "ಸರ್ಕಿಟ್",
+    "ವಿದ್ಯುಚ್ಛಕ್ತಿ",
+    "மின்சுற்று",
+    "மின்சார",
+    "சர்க்யூட்",
+    "மின்சாரம்",
+    "విద్యుత్",
+    "విద్యుత్తు",
+    "సర్క్యూట్",
+    "కరెంట్"
+   ],
+   "related": [
+    "science.circuit_workshop"
+   ],
+   "closest": null,
+   "summary": "In the Electricity Lab you wire a battery, a switch and a bulb into a closed circuit and test it."
+  },
+  {
+   "id": "science.circuit_workshop",
+   "title": "Circuit Workshop",
+   "subject": "science",
+   "module": "circuit-workshop",
+   "route": "/science/circuit-workshop",
+   "status": "available",
+   "world_id": null,
+   "tour_id": null,
+   "start_waypoint": null,
+   "aliases": [
+    "circuit workshop",
+    "workshop",
+    "ohm's law",
+    "ohms law",
+    "series and parallel",
+    "series circuit",
+    "parallel circuit",
+    "led",
+    "resistor",
+    "resistors",
+    "fuse",
+    "dimmer",
+    "सर्किट वर्कशॉप",
+    "ओम का नियम",
+    "श्रेणी और समांतर",
+    "ಸರ್ಕ್ಯೂಟ್ ವರ್ಕ್‌ಶಾಪ್",
+    "ಓಮ್‌ನ ನಿಯಮ",
+    "ಓಮ್ ನಿಯಮ",
+    "சர்க்யூட் பட்டறை",
+    "ஓம் விதி",
+    "సర్క్యూట్ వర్క్‌షాప్",
+    "ఓమ్ నియమ"
+   ],
+   "related": [],
+   "closest": null,
+   "summary": "The Circuit Workshop has LEDs, resistors, series and parallel bulbs, meters, a dimmer and a fuse."
+  },
+  {
+   "id": "science.pendulum",
+   "title": "Physics station: the pendulum",
+   "subject": "science",
+   "module": "physics",
+   "route": "/science/electricity?station=physics",
+   "status": "available",
+   "world_id": "science-lab",
+   "tour_id": null,
+   "start_waypoint": "physics",
+   "aliases": [
+    "pendulum",
+    "physics station",
+    "simple pendulum",
+    "time period",
+    "swing",
+    "lolak",
+    "लोलक",
+    "पेंडुलम",
+    "ಲೋಲಕ",
+    "ಪೆಂಡುಲಮ್",
+    "ஊசல்",
+    "ஊசலை",
+    "ஊசலி",
+    "பெண்டுலம்",
+    "లోలక",
+    "పెండ్యులం"
+   ],
+   "related": [],
+   "closest": null,
+   "summary": "At the physics station you change a pendulum's length and mass and time its swing."
+  },
+  {
+   "id": "science.particles",
+   "title": "Chemistry station: particles and heat",
+   "subject": "science",
+   "module": "chemistry",
+   "route": "/science/electricity?station=chemistry",
+   "status": "available",
+   "world_id": "science-lab",
+   "tour_id": null,
+   "start_waypoint": "chemistry",
+   "aliases": [
+    "particle chamber",
+    "particles",
+    "states of matter",
+    "solid liquid gas",
+    "chemistry station",
+    "ice water steam",
+    "melting",
+    "boiling",
+    "padarth ki avastha",
+    "पदार्थ की अवस्था",
+    "पदार्थ की अवस्थाएं",
+    "ठोस द्रव गैस",
+    "कण",
+    "कणों",
+    "ವಸ್ತುವಿನ ಸ್ಥಿತಿ",
+    "ಕಣಗಳ",
+    "ಘನ ದ್ರವ ಅನಿಲ",
+    "பருப்பொருளின் நிலை",
+    "துகள்",
+    "திட திரவ வாயு",
+    "పదార్థ స్థితి",
+    "పదార్థాల స్థితి",
+    "కణాల",
+    "ఘన ద్రవ వాయు"
+   ],
+   "related": [],
+   "closest": null,
+   "summary": "At the chemistry station you heat a particle chamber and watch ice, water and steam."
+  },
+  {
+   "id": "science.plant_cell",
+   "title": "Biology station: inside a plant cell",
+   "subject": "science",
+   "module": "biology",
+   "route": "/science/electricity?station=biology",
+   "status": "available",
+   "world_id": "science-lab",
+   "tour_id": null,
+   "start_waypoint": "biology",
+   "aliases": [
+    "plant cell",
+    "cell",
+    "biology station",
+    "chloroplast",
+    "chloroplasts",
+    "organelles",
+    "vacuole",
+    "cell wall",
+    "photosynthesis",
+    "paudhe ki koshika",
+    "padap koshika",
+    "पादप कोशिका",
+    "पौधे की कोशिका",
+    "पौधों की कोशिका",
+    "कोशिका",
+    "प्रकाश संश्लेषण",
+    "ಸಸ್ಯ ಕೋಶ",
+    "ಸಸ್ಯಕೋಶ",
+    "ದ್ಯುತಿಸಂಶ್ಲೇಷಣೆ",
+    "தாவர செல்",
+    "தாவர உயிரணு",
+    "தாவரச் செல்",
+    "ஒளிச்சேர்க்கை",
+    "మొక్క కణ",
+    "వృక్ష కణ",
+    "కిరణజన్య"
+   ],
+   "related": [],
+   "closest": null,
+   "summary": "At the biology station you take apart a plant cell model and inspect its parts."
+  },
+  {
+   "id": "science.optics",
+   "title": "Optics and magnetism",
+   "subject": "science",
+   "module": "physics",
+   "route": "/science",
+   "status": "coming_soon",
+   "world_id": null,
+   "tour_id": null,
+   "start_waypoint": null,
+   "aliases": [
+    "optics",
+    "magnetism",
+    "magnet",
+    "magnets",
+    "lens",
+    "lenses",
+    "mirror",
+    "चुंबक",
+    "ಕಾಂತ",
+    "காந்த",
+    "అయస్కాంత"
+   ],
+   "related": [],
+   "closest": "science.pendulum",
+   "summary": "Optics and magnetism stations are not built yet."
+  },
+  {
+   "id": "science.breadboard",
+   "title": "Breadboard Builder",
+   "subject": "science",
+   "module": "breadboard",
+   "route": "/science",
+   "status": "coming_soon",
+   "world_id": null,
+   "tour_id": null,
+   "start_waypoint": null,
+   "aliases": [
+    "breadboard"
+   ],
+   "related": [],
+   "closest": "science.circuit_workshop",
+   "summary": "The breadboard builder is not built yet."
+  },
+  {
+   "id": "history.india.mohenjo_daro",
+   "title": "Mohenjo-daro",
+   "subject": "history",
+   "module": "india",
+   "route": "/history/india?site=mohenjo-daro",
+   "status": "available",
+   "world_id": "mohenjo-daro",
+   "tour_id": "mohenjo_daro_intro",
+   "start_waypoint": "street",
+   "aliases": [
+    "mohenjo-daro",
+    "mohenjo daro",
+    "mohenjodaro",
+    "mohanjo daro",
+    "mohenjo",
+    "mohen jo daro",
+    "moen jo daro",
+    "mohanjodaro",
+    "मोहनजोदड़ो",
+    "great bath",
+    "harappan city",
+    "मोहनजो दड़ो",
+    "मोहेंजोदड़ो",
+    "मोहेनजोदड़ो",
+    "महान स्नानागार",
+    "ಮೊಹೆಂಜೊದಾರೊ",
+    "ಮೊಹೆಂಜೋದಾರೋ",
+    "ಮೊಹೆಂಜೊ ದಾರೊ",
+    "ಮೊಹೆಂಜೋ ದಾರೋ",
+    "ಮೊಹೆಂಜೊದಾರೋ",
+    "ಮೊಹೆಂಜೋದಾರೊ",
+    "மொஹெஞ்சோதாரோ",
+    "மொகஞ்சதாரோ",
+    "மொஹெஞ்சதாரோ",
+    "மொகெஞ்சொதாரோ",
+    "மொகஞ்சோதாரோ",
+    "మొహెంజోదారో",
+    "మొహంజోదారో",
+    "మొహెంజొదారో",
+    "మొహెంజో దారో"
+   ],
+   "related": [
+    "history.india.dholavira"
+   ],
+   "closest": null,
+   "summary": "Mohenjo-daro was a planned city of the Indus (Harappan) civilisation, with brick houses, covered drains and the Great Bath, about 4,500 years ago."
+  },
+  {
+   "id": "history.india.dholavira",
+   "title": "Dholavira",
+   "subject": "history",
+   "module": "india",
+   "route": "/history/india?site=dholavira",
+   "status": "available",
+   "world_id": "dholavira",
+   "tour_id": "dholavira_intro",
+   "start_waypoint": "ground",
+   "aliases": [
+    "dholavira",
+    "dhola veera",
+    "dholaveera",
+    "धोलावीरा",
+    "kutch",
+    "kachchh",
+    "धोलाविरा",
+    "ಧೋಲಾವೀರ",
+    "ಧೋಲಾವಿರಾ",
+    "ಧೋಳಾವೀರ",
+    "தோலாவிரா",
+    "தோலவிரா",
+    "ధోలావీర",
+    "ధోలవీర"
+   ],
+   "related": [],
+   "closest": null,
+   "summary": "Dholavira is a Harappan city in Kachchh, Gujarat, built of stone and known for its reservoirs and water management."
+  },
+  {
+   "id": "history.india.sanchi",
+   "title": "Sanchi stupa",
+   "subject": "history",
+   "module": "india",
+   "route": "/history/india?site=sanchi",
+   "status": "available",
+   "world_id": "sanchi",
+   "tour_id": "sanchi_intro",
+   "start_waypoint": "approach",
+   "aliases": [
+    "sanchi",
+    "sanchi stupa",
+    "great stupa",
+    "stupa",
+    "साँची",
+    "सांची",
+    "ashoka",
+    "ashokan pillar",
+    "स्तूप",
+    "सांची स्तूप",
+    "ಸಾಂಚಿ",
+    "ಸ್ತೂಪ",
+    "சாஞ்சி",
+    "ஸ்தூப",
+    "சாஞ்சி ஸ்தூபி",
+    "సాంచి",
+    "సాంచీ",
+    "స్తూప"
+   ],
+   "related": [],
+   "closest": null,
+   "summary": "The Great Stupa at Sanchi was begun in brick under Ashoka and later enlarged in stone, with four carved gateways."
+  },
+  {
+   "id": "history.india.later",
+   "title": "Later periods of Indian history",
+   "subject": "history",
+   "module": "india",
+   "route": "/history",
+   "status": "coming_soon",
+   "world_id": null,
+   "tour_id": null,
+   "start_waypoint": null,
+   "aliases": [
+    "maurya",
+    "mauryas",
+    "mauryan",
+    "gupta",
+    "guptas",
+    "chola",
+    "cholas",
+    "mughal",
+    "mughals",
+    "vijayanagara",
+    "delhi sultanate",
+    "मुगल",
+    "गुप्त वंश",
+    "मौर्य",
+    "ಮೊಘಲ",
+    "ಮೌರ್ಯ",
+    "முகலாய",
+    "மௌரிய",
+    "మొఘల",
+    "మౌర్య"
+   ],
+   "related": [],
+   "closest": "history.india.sanchi",
+   "summary": "Later periods such as the Mauryas, Guptas, Cholas and Mughals are not built as worlds yet."
+  },
+  {
+   "id": "history.egypt.giza",
+   "title": "Giza Plateau",
+   "subject": "history",
+   "module": "egypt",
+   "route": "/history/ancient-egypt",
+   "status": "available",
+   "world_id": "giza",
+   "tour_id": "giza_intro",
+   "start_waypoint": "start",
+   "aliases": [
+    "giza",
+    "giza plateau",
+    "pyramids",
+    "pyramid",
+    "egypt",
+    "ancient egypt",
+    "sphinx",
+    "great sphinx",
+    "khafre",
+    "menkaure",
+    "khufu",
+    "misr",
+    "गीज़ा",
+    "पिरामिड",
+    "पिरामिडों",
+    "मिस्र",
+    "स्फिंक्स",
+    "ಗಿಜಾ",
+    "ಗೀಜಾ",
+    "ಪಿರಮಿಡ್",
+    "ಪಿರಮಿಡ್ಡ",
+    "ಈಜಿಪ್ಟ್",
+    "ಸ್ಫಿಂಕ್ಸ್",
+    "கிசா",
+    "கீசா",
+    "பிரமிட",
+    "எகிப்து",
+    "எகிப்த",
+    "ஸ்பிங்க்ஸ்",
+    "ஸ்பிங்க்ஸை",
+    "గిజా",
+    "గీజా",
+    "పిరమిడ్",
+    "పిరమిడ్లు",
+    "ఈజిప్ట్",
+    "ఈజిప్టు",
+    "స్ఫింక్స్"
+   ],
+   "related": [],
+   "closest": null,
+   "summary": "The Giza Plateau holds the pyramids of Khufu, Khafre and Menkaure and the Great Sphinx, built in Egypt's Old Kingdom."
+  },
+  {
+   "id": "history.egypt.great_pyramid",
+   "title": "Inside the Great Pyramid",
+   "subject": "history",
+   "module": "egypt",
+   "route": "/history/ancient-egypt?place=interior",
+   "status": "available",
+   "world_id": "pyramid-interior",
+   "tour_id": "great_pyramid_interior",
+   "start_waypoint": "entrance",
+   "aliases": [
+    "inside the great pyramid",
+    "inside the pyramid",
+    "great pyramid",
+    "pyramid ke andar",
+    "pyramid interior",
+    "grand gallery",
+    "king's chamber",
+    "kings chamber",
+    "queen's chamber",
+    "queens chamber",
+    "subterranean chamber",
+    "enter the pyramid",
+    "inside of the pyramid",
+    "pyramid ke ander",
+    "great pyramid ke andar",
+    "पिरामिड के अंदर",
+    "पिरामिड के भीतर",
+    "महान पिरामिड",
+    "ग्रेट पिरामिड",
+    "राजा का कक्ष",
+    "ग्रैंड गैलरी",
+    "ಪಿರಮಿಡ್ ಒಳಗೆ",
+    "ಪಿರಮಿಡ್‌ನ ಒಳಗೆ",
+    "ಪಿರಮಿಡ್ಡಿನ ಒಳಗೆ",
+    "ಮಹಾ ಪಿರಮಿಡ್",
+    "ಗ್ರೇಟ್ ಪಿರಮಿಡ್",
+    "பிரமிடுக்குள்",
+    "பிரமிடுக்கு உள்ளே",
+    "பிரமிட்டின் உள்ளே",
+    "பிரமிடின் உள்ளே",
+    "பெரிய பிரமிட",
+    "కింగ్స్ ఛాంబర్",
+    "పిరమిడ్ లోపల",
+    "పిరమిడ్ లోపలికి",
+    "గ్రేట్ పిరమిడ్",
+    "గొప్ప పిరమిడ్"
+   ],
+   "related": [],
+   "closest": null,
+   "summary": "Inside the Great Pyramid you can walk the mapped passages: the Descending Passage, the Grand Gallery and the King's Chamber."
+  },
+  {
+   "id": "history.egypt.nile",
+   "title": "The Nile valley",
+   "subject": "history",
+   "module": "egypt",
+   "route": "/history/ancient-egypt?place=nile",
+   "status": "available",
+   "world_id": null,
+   "tour_id": null,
+   "start_waypoint": null,
+   "aliases": [
+    "nile",
+    "nile river",
+    "river nile",
+    "nile flood",
+    "akhet",
+    "kemet",
+    "neel nadi",
+    "नील नदी",
+    "नील",
+    "ನೈಲ್",
+    "நைல்",
+    "నైలు",
+    "నైల్"
+   ],
+   "related": [],
+   "closest": null,
+   "summary": "The Nile's yearly flood left fertile black silt, so Egyptian farming followed three seasons: flood, growing and harvest."
+  },
+  {
+   "id": "history.egypt.evidence",
+   "title": "How do we know? (Egypt evidence)",
+   "subject": "history",
+   "module": "egypt",
+   "route": "/history/ancient-egypt?place=evidence",
+   "status": "available",
+   "world_id": null,
+   "tour_id": null,
+   "start_waypoint": null,
+   "aliases": [
+    "how do we know",
+    "evidence sorting",
+    "egypt evidence"
+   ],
+   "related": [],
+   "closest": null,
+   "summary": "Sort claims about the pyramids into evidence, interpretation and unsupported ideas."
+  },
+  {
+   "id": "geography.ganga",
+   "title": "Follow the Ganga",
+   "subject": "geography",
+   "module": "field-trip",
+   "route": "/geography/explorer?view=field&trip=ganga",
+   "status": "available",
+   "world_id": "field-ganga",
+   "tour_id": "ganga_journey",
+   "start_waypoint": "field:gaumukh",
+   "aliases": [
+    "ganga",
+    "ganges",
+    "the ganga",
+    "ganga river",
+    "ganga nadi",
+    "गंगा",
+    "river ganga",
+    "bhagirathi",
+    "gangotri",
+    "gaumukh",
+    "sundarbans",
+    "delta",
+    "deltas",
+    "ganga ji",
+    "गंगा नदी",
+    "भागीरथी",
+    "गंगोत्री",
+    "सुंदरबन",
+    "डेल्टा",
+    "ಗಂಗಾ",
+    "ಗಂಗೆ",
+    "ಸುಂದರಬನ",
+    "ಮುಖಜಭೂಮಿ",
+    "கங்கை",
+    "கங்கா",
+    "சுந்தரவன",
+    "கழிமுக",
+    "గంగా",
+    "గంగ",
+    "సుందర్‌బన్",
+    "సుందరబన్",
+    "డెల్టా"
+   ],
+   "related": [],
+   "closest": null,
+   "summary": "The Ganga begins as the Bhagirathi at the Gangotri glacier, crosses the northern plain and ends in the Sundarbans delta."
+  },
+  {
+   "id": "geography.monsoon",
+   "title": "Monsoon on the Western Ghats",
+   "subject": "geography",
+   "module": "field-trip",
+   "route": "/geography/explorer?view=field&trip=monsoon",
+   "status": "available",
+   "world_id": "field-monsoon",
+   "tour_id": "monsoon_ghats",
+   "start_waypoint": "field:ghats",
+   "aliases": [
+    "monsoon",
+    "western ghats",
+    "ghats",
+    "rain shadow",
+    "orographic rain",
+    "orographic rainfall",
+    "baarish",
+    "barish",
+    "western ghat",
+    "मानसून",
+    "मॉनसून",
+    "पश्चिमी घाट",
+    "बारिश",
+    "ಮುಂಗಾರು",
+    "ಮಾನ್ಸೂನ್",
+    "ಪಶ್ಚಿಮ ಘಟ್ಟ",
+    "பருவமழை",
+    "மேற்குத் தொடர்ச்சி",
+    "மேற்கு தொடர்ச்சி",
+    "రుతుపవన",
+    "పశ్చిమ కనుమ",
+    "మాన్సూన్"
+   ],
+   "related": [],
+   "closest": null,
+   "summary": "Moist south-west monsoon winds rise over the Western Ghats and drop heavy rain on the windward side, leaving a drier rain shadow to the east."
+  },
+  {
+   "id": "geography.landforms",
+   "title": "Himalaya, Deccan and Thar",
+   "subject": "geography",
+   "module": "field-trip",
+   "route": "/geography/explorer?view=field&trip=landforms",
+   "status": "available",
+   "world_id": "field-landforms",
+   "tour_id": "landforms",
+   "start_waypoint": "field:thar",
+   "aliases": [
+    "himalaya",
+    "himalayas",
+    "himalayas vs deccan",
+    "deccan",
+    "deccan plateau",
+    "plateau",
+    "plain",
+    "plateau and plain",
+    "thar",
+    "thar desert",
+    "desert",
+    "landforms",
+    "mountains",
+    "himalay",
+    "हिमालय",
+    "दक्कन",
+    "थार",
+    "मरुस्थल",
+    "रेगिस्तान",
+    "पठार",
+    "ಹಿಮಾಲಯ",
+    "ದಖನ್",
+    "ಥಾರ್",
+    "ಮರುಭೂಮಿ",
+    "ಪ್ರಸ್ಥಭೂಮಿ",
+    "இமயமலை",
+    "இமய",
+    "தக்காண",
+    "தார் பாலைவன",
+    "பாலைவன",
+    "பீடபூமி",
+    "హిమాలయ",
+    "దక్కన్",
+    "థార్",
+    "ఎడారి",
+    "పీఠభూమి"
+   ],
+   "related": [],
+   "closest": null,
+   "summary": "Compare three landscapes: the sandy Thar desert, the old worn Deccan plateau and the high young Himalaya."
+  },
+  {
+   "id": "geography.globe",
+   "title": "Earth Explorer globe",
+   "subject": "geography",
+   "module": "globe",
+   "route": "/geography/explorer",
+   "status": "available",
+   "world_id": null,
+   "tour_id": null,
+   "start_waypoint": null,
+   "aliases": [
+    "globe",
+    "earth",
+    "world map",
+    "earth explorer",
+    "india map",
+    "map of india",
+    "ग्लोब",
+    "पृथ्वी",
+    "भारत का नक्शा",
+    "ಗ್ಲೋಬ್",
+    "ಭೂಮಿ ಗೋಳ",
+    "ಭಾರತದ ನಕ್ಷೆ",
+    "பூகோள உருண்டை",
+    "பூமி உருண்டை",
+    "இந்திய வரைபட",
+    "భూగోళ",
+    "గ్లోబ్",
+    "భారతదేశ పటం"
+   ],
+   "related": [],
+   "closest": null,
+   "summary": "A 3D globe with countries, rivers, India's physical regions and the monsoon."
+  },
+  {
+   "id": "geography.terrain",
+   "title": "Terrain and elevation",
+   "subject": "geography",
+   "module": "terrain",
+   "route": "/geography/explorer?view=terrain",
+   "status": "available",
+   "world_id": null,
+   "tour_id": null,
+   "start_waypoint": null,
+   "aliases": [
+    "terrain",
+    "elevation",
+    "elevation profile",
+    "relief",
+    "terrain view",
+    "उच्चावच",
+    "ऊंचाई का नक्शा",
+    "ಭೂಪ್ರದೇಶ",
+    "நிலப்பரப்பு",
+    "భూభాగ"
+   ],
+   "related": [],
+   "closest": null,
+   "summary": "3D relief from elevation data, with elevation profiles in metres."
+  },
+  {
+   "id": "geography.continents",
+   "title": "Continents and oceans",
+   "subject": "geography",
+   "module": "globe",
+   "route": "/geography/explorer?set=world",
+   "status": "available",
+   "world_id": null,
+   "tour_id": null,
+   "start_waypoint": null,
+   "aliases": [
+    "continents",
+    "oceans",
+    "continents and oceans",
+    "seven continents",
+    "mahadweep",
+    "महाद्वीप",
+    "महाद्वीपों",
+    "महासागर",
+    "ಖಂಡಗಳ",
+    "ಸಾಗರಗಳ",
+    "கண்டங்கள",
+    "பெருங்கடல்",
+    "ఖండాలు",
+    "ఖండాల",
+    "మహాసముద్ర"
+   ],
+   "related": [],
+   "closest": null,
+   "summary": "Find the seven continents and the oceans on the globe."
+  }
+ ],
+ "worlds": {
+  "science-lab": [
+   {
+    "id": "door",
+    "label": "Entrance"
+   },
+   {
+    "id": "shelf",
+    "label": "Component shelf"
+   },
+   {
+    "id": "electricity",
+    "label": "Electricity bench"
+   },
+   {
+    "id": "workshop",
+    "label": "Circuit Workshop bench"
+   },
+   {
+    "id": "physics",
+    "label": "Physics station"
+   },
+   {
+    "id": "chemistry",
+    "label": "Chemistry station"
+   },
+   {
+    "id": "biology",
+    "label": "Biology station"
+   }
+  ],
+  "mohenjo-daro": [
+   {
+    "id": "street",
+    "label": "Main street"
+   },
+   {
+    "id": "drain",
+    "label": "Covered drain"
+   },
+   {
+    "id": "well",
+    "label": "Street well"
+   },
+   {
+    "id": "house",
+    "label": "Courtyard house"
+   },
+   {
+    "id": "artefacts",
+    "label": "Artefact benches"
+   },
+   {
+    "id": "citadel",
+    "label": "Western mound (stairs)"
+   },
+   {
+    "id": "bath",
+    "label": "Great Bath"
+   },
+   {
+    "id": "granary",
+    "label": "Great Hall podium"
+   }
+  ],
+  "dholavira": [
+   {
+    "id": "ground",
+    "label": "Open ground"
+   },
+   {
+    "id": "castle",
+    "label": "Castle north gate"
+   },
+   {
+    "id": "castle-top",
+    "label": "On the castle"
+   },
+   {
+    "id": "reservoir",
+    "label": "Eastern reservoir"
+   },
+   {
+    "id": "bailey",
+    "label": "Bailey"
+   },
+   {
+    "id": "middle-town",
+    "label": "Middle town"
+   },
+   {
+    "id": "lower-town",
+    "label": "Lower town"
+   },
+   {
+    "id": "stream",
+    "label": "Mansar stream"
+   },
+   {
+    "id": "dam",
+    "label": "Check dam"
+   }
+  ],
+  "sanchi": [
+   {
+    "id": "approach",
+    "label": "Southern approach"
+   },
+   {
+    "id": "torana-south",
+    "label": "South gateway"
+   },
+   {
+    "id": "pillar",
+    "label": "Ashokan pillar"
+   },
+   {
+    "id": "path",
+    "label": "Processional path"
+   },
+   {
+    "id": "stairs",
+    "label": "Foot of the stairs"
+   },
+   {
+    "id": "terrace",
+    "label": "On the terrace"
+   },
+   {
+    "id": "north",
+    "label": "North gateway"
+   }
+  ],
+  "giza": [
+   {
+    "id": "start",
+    "label": "North of the Great Pyramid"
+   },
+   {
+    "id": "stair",
+    "label": "Stair to the pyramid entrance"
+   },
+   {
+    "id": "khafre",
+    "label": "Pyramid of Khafre"
+   },
+   {
+    "id": "menkaure",
+    "label": "Pyramid of Menkaure"
+   },
+   {
+    "id": "sphinx",
+    "label": "In front of the Sphinx"
+   },
+   {
+    "id": "causeway",
+    "label": "Valley Temple"
+   },
+   {
+    "id": "cemeteries",
+    "label": "Western mastaba field"
+   },
+   {
+    "id": "workers",
+    "label": "Workers' town"
+   },
+   {
+    "id": "south",
+    "label": "South-west viewpoint"
+   }
+  ],
+  "pyramid-interior": [
+   {
+    "id": "entrance",
+    "label": "Original entrance"
+   },
+   {
+    "id": "descending",
+    "label": "Descending Passage"
+   },
+   {
+    "id": "link",
+    "label": "Opening to the visitors' route"
+   },
+   {
+    "id": "plugs",
+    "label": "Below the granite plugs"
+   },
+   {
+    "id": "subterranean",
+    "label": "Subterranean Chamber"
+   },
+   {
+    "id": "ascending",
+    "label": "Ascending Passage"
+   },
+   {
+    "id": "gallery",
+    "label": "Foot of the Grand Gallery"
+   },
+   {
+    "id": "queens",
+    "label": "'Queen's Chamber'"
+   },
+   {
+    "id": "gallery-top",
+    "label": "Top of the Grand Gallery"
+   },
+   {
+    "id": "kings",
+    "label": "King's Chamber"
+   }
+  ],
+  "field-ganga": [
+   {
+    "id": "field:gaumukh",
+    "label": "Gaumukh"
+   },
+   {
+    "id": "field:devprayag",
+    "label": "Devprayag"
+   },
+   {
+    "id": "field:haridwar",
+    "label": "Haridwar"
+   },
+   {
+    "id": "field:varanasi",
+    "label": "Varanasi"
+   },
+   {
+    "id": "field:sundarbans",
+    "label": "Sundarbans"
+   }
+  ],
+  "field-monsoon": [
+   {
+    "id": "field:ghats",
+    "label": "Western Ghats"
+   }
+  ],
+  "field-landforms": [
+   {
+    "id": "field:thar",
+    "label": "Thar Desert"
+   },
+   {
+    "id": "field:deccan",
+    "label": "Deccan Plateau"
+   },
+   {
+    "id": "field:gaumukh",
+    "label": "Himalaya at Gaumukh"
+   }
+  ]
+ },
+ "controls": [
+  {
+   "id": "lab.switch",
+   "world_id": "science-lab",
+   "label": "Knife switch",
+   "values": [
+    "close",
+    "open"
+   ],
+   "confirm": false,
+   "number": null,
+   "unit": "",
+   "params": {},
+   "optional": [],
+   "reversible": true
+  },
+  {
+   "id": "lab.connect",
+   "world_id": "science-lab",
+   "label": "Connect two terminals",
+   "values": [],
+   "confirm": false,
+   "number": null,
+   "unit": "",
+   "params": {
+    "from": [
+     "battery.pos",
+     "battery.neg",
+     "bulb.a",
+     "bulb.b",
+     "switch.a",
+     "switch.b"
+    ],
+    "to": [
+     "battery.pos",
+     "battery.neg",
+     "bulb.a",
+     "bulb.b",
+     "switch.a",
+     "switch.b"
+    ]
+   },
+   "optional": [],
+   "reversible": true
+  },
+  {
+   "id": "lab.disconnect",
+   "world_id": "science-lab",
+   "label": "Remove a wire",
+   "values": [
+    "last",
+    "between"
+   ],
+   "confirm": false,
+   "number": null,
+   "unit": "",
+   "params": {
+    "from": [
+     "battery.pos",
+     "battery.neg",
+     "bulb.a",
+     "bulb.b",
+     "switch.a",
+     "switch.b"
+    ],
+    "to": [
+     "battery.pos",
+     "battery.neg",
+     "bulb.a",
+     "bulb.b",
+     "switch.a",
+     "switch.b"
+    ]
+   },
+   "optional": [
+    "from",
+    "to"
+   ],
+   "reversible": true
+  },
+  {
+   "id": "lab.undo",
+   "world_id": "science-lab",
+   "label": "Undo the last change",
+   "values": [],
+   "confirm": false,
+   "number": null,
+   "unit": "",
+   "params": {},
+   "optional": [],
+   "reversible": true
+  },
+  {
+   "id": "lab.pick",
+   "world_id": "science-lab",
+   "label": "Pick up a component",
+   "values": [
+    "battery",
+    "switch",
+    "bulb"
+   ],
+   "confirm": false,
+   "number": null,
+   "unit": "",
+   "params": {},
+   "optional": [],
+   "reversible": true
+  },
+  {
+   "id": "lab.place",
+   "world_id": "science-lab",
+   "label": "Place the component on the bench",
+   "values": [],
+   "confirm": false,
+   "number": null,
+   "unit": "",
+   "params": {},
+   "optional": [],
+   "reversible": true
+  },
+  {
+   "id": "lab.status",
+   "world_id": "science-lab",
+   "label": "Explain the circuit",
+   "values": [],
+   "confirm": false,
+   "number": null,
+   "unit": "",
+   "params": {},
+   "optional": [],
+   "reversible": false
+  },
+  {
+   "id": "lab.demo",
+   "world_id": "science-lab",
+   "label": "Show me how (demonstration)",
+   "values": [],
+   "confirm": false,
+   "number": null,
+   "unit": "",
+   "params": {},
+   "optional": [],
+   "reversible": true
+  },
+  {
+   "id": "lab.reset",
+   "world_id": "science-lab",
+   "label": "Reset the experiment",
+   "values": [],
+   "confirm": true,
+   "number": null,
+   "unit": "",
+   "params": {},
+   "optional": [],
+   "reversible": false
+  },
+  {
+   "id": "chemistry.state",
+   "world_id": "science-lab",
+   "label": "Particle chamber state",
+   "values": [
+    "solid",
+    "liquid",
+    "gas"
+   ],
+   "confirm": false,
+   "number": null,
+   "unit": "",
+   "params": {},
+   "optional": [],
+   "reversible": true
+  },
+  {
+   "id": "chemistry.temperature",
+   "world_id": "science-lab",
+   "label": "Chamber temperature",
+   "values": [],
+   "confirm": false,
+   "number": [
+    -20,
+    120
+   ],
+   "unit": "degrees Celsius",
+   "params": {},
+   "optional": [],
+   "reversible": true
+  },
+  {
+   "id": "physics.length",
+   "world_id": "science-lab",
+   "label": "Pendulum length",
+   "values": [],
+   "confirm": false,
+   "number": [
+    20,
+    100
+   ],
+   "unit": "centimetres",
+   "params": {},
+   "optional": [],
+   "reversible": true
+  },
+  {
+   "id": "physics.mass",
+   "world_id": "science-lab",
+   "label": "Pendulum mass",
+   "values": [],
+   "confirm": false,
+   "number": [
+    100,
+    500
+   ],
+   "unit": "grams",
+   "params": {},
+   "optional": [],
+   "reversible": true
+  },
+  {
+   "id": "physics.time",
+   "world_id": "science-lab",
+   "label": "Time one swing",
+   "values": [],
+   "confirm": false,
+   "number": null,
+   "unit": "",
+   "params": {},
+   "optional": [],
+   "reversible": false
+  },
+  {
+   "id": "biology.part",
+   "world_id": "science-lab",
+   "label": "Plant cell part",
+   "values": [
+    "wall",
+    "membrane",
+    "nucleus",
+    "vacuole",
+    "chloroplast",
+    "mitochondrion"
+   ],
+   "confirm": false,
+   "number": null,
+   "unit": "",
+   "params": {},
+   "optional": [],
+   "reversible": true
+  },
+  {
+   "id": "dholavira.season",
+   "world_id": "dholavira",
+   "label": "Season",
+   "values": [
+    "monsoon",
+    "dry"
+   ],
+   "confirm": false,
+   "number": null,
+   "unit": "",
+   "params": {},
+   "optional": [],
+   "reversible": true
+  },
+  {
+   "id": "sanchi.phase",
+   "world_id": "sanchi",
+   "label": "Building phase",
+   "values": [
+    "ashoka",
+    "shunga",
+    "satavahana"
+   ],
+   "confirm": false,
+   "number": null,
+   "unit": "",
+   "params": {},
+   "optional": [],
+   "reversible": true
+  },
+  {
+   "id": "mohenjo.drain_covers",
+   "world_id": "mohenjo-daro",
+   "label": "Drain covers",
+   "values": [
+    "lift",
+    "replace"
+   ],
+   "confirm": false,
+   "number": null,
+   "unit": "",
+   "params": {},
+   "optional": [],
+   "reversible": true
+  },
+  {
+   "id": "mohenjo.inspect",
+   "world_id": "mohenjo-daro",
+   "label": "Inspect an object",
+   "values": [
+    "street",
+    "drain",
+    "well",
+    "house",
+    "seal",
+    "weights",
+    "beads",
+    "pottery",
+    "citadel",
+    "bath",
+    "granary",
+    "stupa"
+   ],
+   "confirm": false,
+   "number": null,
+   "unit": "",
+   "params": {},
+   "optional": [],
+   "reversible": true
+  },
+  {
+   "id": "dholavira.inspect",
+   "world_id": "dholavira",
+   "label": "Inspect an object",
+   "values": [
+    "ground",
+    "castle",
+    "signboard",
+    "reservoir",
+    "bailey",
+    "middle-town",
+    "lower-town",
+    "stream",
+    "dam"
+   ],
+   "confirm": false,
+   "number": null,
+   "unit": "",
+   "params": {},
+   "optional": [],
+   "reversible": true
+  },
+  {
+   "id": "sanchi.inspect",
+   "world_id": "sanchi",
+   "label": "Inspect an object",
+   "values": [
+    "torana-south",
+    "pillar",
+    "vedika",
+    "anda",
+    "medhi",
+    "harmika",
+    "torana-north"
+   ],
+   "confirm": false,
+   "number": null,
+   "unit": "",
+   "params": {},
+   "optional": [],
+   "reversible": true
+  },
+  {
+   "id": "mohenjo.plan",
+   "world_id": "mohenjo-daro",
+   "label": "City plan",
+   "values": [
+    "show",
+    "hide"
+   ],
+   "confirm": false,
+   "number": null,
+   "unit": "",
+   "params": {},
+   "optional": [],
+   "reversible": true
+  },
+  {
+   "id": "dholavira.plan",
+   "world_id": "dholavira",
+   "label": "Overview model",
+   "values": [
+    "show",
+    "hide"
+   ],
+   "confirm": false,
+   "number": null,
+   "unit": "",
+   "params": {},
+   "optional": [],
+   "reversible": true
+  },
+  {
+   "id": "sanchi.plan",
+   "world_id": "sanchi",
+   "label": "Overview model",
+   "values": [
+    "show",
+    "hide"
+   ],
+   "confirm": false,
+   "number": null,
+   "unit": "",
+   "params": {},
+   "optional": [],
+   "reversible": true
+  },
+  {
+   "id": "giza.view",
+   "world_id": "giza",
+   "label": "Time view",
+   "values": [
+    "today",
+    "old-kingdom"
+   ],
+   "confirm": false,
+   "number": null,
+   "unit": "",
+   "params": {},
+   "optional": [],
+   "reversible": true
+  },
+  {
+   "id": "giza.inspect",
+   "world_id": "giza",
+   "label": "Inspect a monument",
+   "values": [
+    "great",
+    "khafre",
+    "menkaure",
+    "sphinx",
+    "causeway",
+    "cemeteries",
+    "workers"
+   ],
+   "confirm": false,
+   "number": null,
+   "unit": "",
+   "params": {},
+   "optional": [],
+   "reversible": true
+  },
+  {
+   "id": "giza.enter",
+   "world_id": "giza",
+   "label": "Enter the Great Pyramid",
+   "values": [],
+   "confirm": false,
+   "number": null,
+   "unit": "",
+   "params": {},
+   "optional": [],
+   "reversible": true
+  },
+  {
+   "id": "pyramid.inspect",
+   "world_id": "pyramid-interior",
+   "label": "Inspect a place",
+   "values": [
+    "entrance",
+    "descending",
+    "plugs",
+    "tunnel",
+    "subterranean",
+    "ascending",
+    "queens",
+    "gallery",
+    "ante",
+    "kings"
+   ],
+   "confirm": false,
+   "number": null,
+   "unit": "",
+   "params": {},
+   "optional": [],
+   "reversible": true
+  },
+  {
+   "id": "pyramid.section",
+   "world_id": "pyramid-interior",
+   "label": "Section map",
+   "values": [
+    "show",
+    "hide"
+   ],
+   "confirm": false,
+   "number": null,
+   "unit": "",
+   "params": {},
+   "optional": [],
+   "reversible": true
+  },
+  {
+   "id": "pyramid.voids",
+   "world_id": "pyramid-interior",
+   "label": "Detected voids on the map",
+   "values": [
+    "show",
+    "hide"
+   ],
+   "confirm": false,
+   "number": null,
+   "unit": "",
+   "params": {},
+   "optional": [],
+   "reversible": true
+  },
+  {
+   "id": "pyramid.exit",
+   "world_id": "pyramid-interior",
+   "label": "Leave the pyramid",
+   "values": [],
+   "confirm": false,
+   "number": null,
+   "unit": "",
+   "params": {},
+   "optional": [],
+   "reversible": true
+  },
+  {
+   "id": "nile.season",
+   "world_id": "egypt-nile",
+   "label": "Nile season",
+   "values": [
+    "akhet",
+    "peret",
+    "shemu"
+   ],
+   "confirm": false,
+   "number": null,
+   "unit": "",
+   "params": {},
+   "optional": [],
+   "reversible": true
+  },
+  {
+   "id": "geo.monsoon",
+   "world_id": "field-monsoon",
+   "label": "Monsoon",
+   "values": [
+    "start",
+    "stop"
+   ],
+   "confirm": false,
+   "number": null,
+   "unit": "",
+   "params": {},
+   "optional": [],
+   "reversible": true
+  },
+  {
+   "id": "geo.view",
+   "world_id": "geo-explorer",
+   "label": "View",
+   "values": [
+    "globe",
+    "map",
+    "terrain"
+   ],
+   "confirm": false,
+   "number": null,
+   "unit": "",
+   "params": {},
+   "optional": [],
+   "reversible": true
+  },
+  {
+   "id": "geo.layer",
+   "world_id": "geo-explorer",
+   "label": "Map layer",
+   "values": [
+    "on",
+    "off"
+   ],
+   "confirm": false,
+   "number": null,
+   "unit": "",
+   "params": {
+    "layer": [
+     "borders",
+     "continents",
+     "rivers",
+     "regions",
+     "monsoon",
+     "graticule"
+    ]
+   },
+   "optional": [],
+   "reversible": true
+  },
+  {
+   "id": "geo.region",
+   "world_id": "geo-explorer",
+   "label": "Region of India",
+   "values": [
+    "himalayas",
+    "plains",
+    "thar",
+    "deccan",
+    "western-ghats",
+    "eastern-ghats"
+   ],
+   "confirm": false,
+   "number": null,
+   "unit": "",
+   "params": {},
+   "optional": [],
+   "reversible": true
+  },
+  {
+   "id": "geo.river",
+   "world_id": "geo-explorer",
+   "label": "River",
+   "values": [
+    "ganga",
+    "yamuna",
+    "brahmaputra",
+    "indus",
+    "narmada",
+    "krishna",
+    "nile",
+    "amazon",
+    "yangtze",
+    "mississippi",
+    "congo",
+    "danube",
+    "volga",
+    "mekong",
+    "niger",
+    "murray",
+    "parana",
+    "huang-he"
+   ],
+   "confirm": false,
+   "number": null,
+   "unit": "",
+   "params": {},
+   "optional": [],
+   "reversible": true
+  },
+  {
+   "id": "geo.ganga_point",
+   "world_id": "geo-explorer",
+   "label": "End of the Ganga",
+   "values": [
+    "source",
+    "mouth"
+   ],
+   "confirm": false,
+   "number": null,
+   "unit": "",
+   "params": {},
+   "optional": [],
+   "reversible": true
+  },
+  {
+   "id": "geo.terrain",
+   "world_id": "geo-explorer",
+   "label": "Terrain region",
+   "values": [
+    "india",
+    "himalaya",
+    "western-ghats"
+   ],
+   "confirm": false,
+   "number": null,
+   "unit": "",
+   "params": {},
+   "optional": [],
+   "reversible": true
+  },
+  {
+   "id": "geo.profile",
+   "world_id": "geo-explorer",
+   "label": "Elevation profile",
+   "values": [
+    "himalaya-ns",
+    "ghats-ew",
+    "india-ns"
+   ],
+   "confirm": false,
+   "number": null,
+   "unit": "",
+   "params": {},
+   "optional": [],
+   "reversible": true
+  }
+ ]
+}

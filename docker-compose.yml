@@ -1,0 +1,50 @@
+# One-command startup: `docker compose up --build`, then open http://localhost:3000
+# Works with NO .env file and NO API keys. Every optional value has a safe default.
+name: seekhscape
+
+services:
+  api:
+    build:
+      context: ./backend
+    # Both files are optional: with neither, the API uses the safe defaults in backend/app/core/config.py.
+    # backend/.env (your keys) wins over the root .env and over shell variables. Neither file is copied into the image.
+    env_file:
+      - path: ./.env
+        required: false
+      - path: ./backend/.env
+        required: false
+    environment:
+      # Defaults to the volume path, so progress survives a rebuild.
+      DATABASE_URL: ${DATABASE_URL:-sqlite:////app/data/seekhscape.db}
+    volumes:
+      - seekhscape_data:/app/data
+    expose:
+      - "8000"
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 10s
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ./frontend
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "${WEB_PORT:-3000}:80"
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/healthz"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  seekhscape_data:
