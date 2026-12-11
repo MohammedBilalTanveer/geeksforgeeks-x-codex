@@ -76,6 +76,7 @@ export const GIZA_BASE: WorldDef = {
   scaleNote: "True scale on real elevation data (about 28 m grid, levelled under monuments). Walking speed is raised because the site is over a kilometre long. Temples, mastabas, causeway and workers' town are simplified; outlines are approximate.",
   waypoints: [
     { id: "start", label: "North of the Great Pyramid", pos: [G[0] + 12, 0, G[1] - 235], yaw: 183, pitch: 0.24 },
+    { id: "masonry", label: "Base of the north face", pos: [G[0] + 14, 0, G[1] - 121.5], yaw: 164, pitch: 0.38 },
     { id: "stair", label: "Stair to the pyramid entrance", pos: [G[0] - 8.1, 0, G[1] - 124], yaw: 180 },
     { id: "khafre", label: "Pyramid of Khafre", pos: [K[0] + 60, 0, K[1] - 150], yaw: 205, pitch: 0.33 },
     { id: "menkaure", label: "Pyramid of Menkaure", pos: [M[0] + 25, 0, M[1] - 85], yaw: 205, pitch: 0.3 },
@@ -276,7 +277,7 @@ export const PYRAMID_WORLD: WorldDef = {
   title: "Inside the Great Pyramid",
   intro: "You are inside the original entrance on the north face, seventeen metres up. The Descending Passage goes down in front of you. It is low, so you will crouch. Part way down, an opening on the right leads round the granite plugs to the Ascending Passage, the Grand Gallery and the King's Chamber.",
   spawn: { pos: [0, 17.1, -104.2], yaw: 180, pitch: -0.33 },
-  player: { radius: 0.2, height: 1.68, crouchHeight: 1.0, stepHeight: 0.42, walkSpeed: 2.2, runSpeed: 4.2 },
+  player: { radius: 0.2, height: 1.68, crouchHeight: 1.0, stepHeight: 0.42, walkSpeed: 1.55, runSpeed: 2.85 },
   scaleNote: "Published sizes in metres; the layout is an educational schematic, not a survey. Wooden boards, handrails, bars and lamps are modern fittings. The route round the plugs is simplified, and visitors today cannot enter every space shown. Detected voids are not walkable.",
   waypoints: [
     { id: "entrance", label: "Original entrance", pos: [0, 17.1, -104.2], yaw: 180, pitch: -0.33 },
@@ -311,31 +312,37 @@ const LAMPS: V3[] = [
   [0, 19.2, -104.6], [0, 22.9, -40.4], [0, 31.2, -24], [0, 39.4, -8], [-1.6, 25.6, 0], [-4.6, 47.4, 8], [-2, -25.4, -2], [-3, 8.8, -92], [-3, 8.8, -76],
 ];
 
-export function PyramidWalkScene() {
+export function PyramidWalkScene({ beam = true }: { beam?: boolean }) {
   const model = useWorldModel("pyramid_interior");
   useCollision(model.collision);
-  const lamp = useRef<THREE.PointLight>(null);
+  const lamp = useRef<THREE.SpotLight>(null);
+  const aim = useMemo(() => new THREE.Object3D(), []);
+  const forward = useMemo(() => new THREE.Vector3(), []);
+  const nearest = useMemo(() => LAMPS.map((pos) => ({ pos, distance: 0 })), []);
   const spots = useRef<(THREE.PointLight | null)[]>([]);
   useFrame(({ camera }) => {
-    lamp.current?.position.set(camera.position.x, camera.position.y + 0.12, camera.position.z);
+    camera.getWorldDirection(forward);
+    lamp.current?.position.copy(camera.position);
+    aim.position.copy(camera.position).addScaledVector(forward, 6);
     // only the nearest three room lamps are lit: cheap, and other rooms are out of sight anyway
-    const near = LAMPS.map((l, i) => ({ i, d: (l[0] - playerLive.x) ** 2 + (l[1] - playerLive.y) ** 2 + (l[2] - playerLive.z) ** 2 })).sort((a, b) => a.d - b.d).slice(0, 3);
+    for (const item of nearest) item.distance = (item.pos[0] - playerLive.x) ** 2 + (item.pos[1] - playerLive.y) ** 2 + (item.pos[2] - playerLive.z) ** 2;
+    nearest.sort((a, b) => a.distance - b.distance);
     spots.current.forEach((s, k) => {
-      const n = near[k];
-      if (s && n) s.position.set(...LAMPS[n.i]);
+      if (s) s.position.set(...nearest[k].pos);
     });
   });
   return (
     <>
       <hemisphereLight args={["#ffe6c0", "#7a5f40", 0.5]} />
-      <ambientLight intensity={0.12} color="#ffdcae" />
-      <pointLight ref={lamp} intensity={5} distance={13} decay={1.7} color="#ffd9a0" />
+      <ambientLight intensity={0.35} color="#f3decb" />
+      <primitive object={aim} />
+      <spotLight ref={lamp} target={aim} intensity={beam ? 19 : 0} angle={0.93} penumbra={0.92} distance={18} decay={1.5} color="#fff0da" />
       {[0, 1, 2].map((k) => (
         <pointLight key={k} ref={(l) => (spots.current[k] = l)} intensity={18} distance={16} decay={1.6} color="#ffc987" />
       ))}
       {LAMPS.map((p, i) => (
         <mesh key={i} position={p}>
-          <sphereGeometry args={[0.06, 10, 8]} />
+          <boxGeometry args={[0.19, 0.038, 0.075]} />
           <meshBasicMaterial color="#fff0cf" toneMapped={false} />
         </mesh>
       ))}

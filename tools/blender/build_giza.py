@@ -51,7 +51,25 @@ def core_pyramid(name, base, full_h, y0, y1, course, material, rough=0.25, seg=2
                 a, b = T(u0, r0 + o), T(u1, r0 + o)
                 c, d = T(u1 * (r1 / r0) * 0.985, r1 - 0.5), T(u0 * (r1 / r0) * 0.985, r1 - 0.5)
                 tn = tint * R.uniform(0.9, 1.06) * (shade(y) if shade else 1)
-                M.face([(a[0], y - 0.05, a[1]), (b[0], y - 0.05, b[1]), (b[0], y + t, b[1]), (a[0], y + t, a[1])], material, tn,
+                if y < (7 if side == 2 else 2.1):
+                    # Chipped arrises and recessed joints at eye level. A backing face closes the joint.
+                    def point(u, depth, height):
+                        x, z = T(u, r0 + o + depth)
+                        return (x, y + height, z)
+                    chip = 0.05 + 0.09 * abs(math.sin(i * 12.7 + ci + side))
+                    front = [point(u0 + chip, 0, 0.04), point(u1 - chip, 0, 0.035),
+                             point(u1 - chip * 0.5, 0, t - chip), point(u0 + chip * 1.4, 0, t - chip * 0.7)]
+                    rim = [point(u0, -chip, -0.04), point(u1, -chip, -0.04),
+                           point(u1, -chip, t), point(u0, -chip, t)]
+                    M.face(front, material, tn)
+                    for j, edge_shade in enumerate((0.70, 0.84, 1.06, 0.88)):
+                        k2 = (j + 1) % 4
+                        M.face([rim[j], rim[k2], front[k2], front[j]], material, tn * edge_shade)
+                    a, b = T(u0, r0 + o - chip), T(u1, r0 + o - chip)
+                    M.face([point(u0, -0.62, -0.09), point(u1, -0.62, -0.09),
+                            point(u1, -0.62, t), point(u0, -0.62, t)], material, tn * 0.69)
+                else:
+                    M.face([(a[0], y - 0.05, a[1]), (b[0], y - 0.05, b[1]), (b[0], y + t, b[1]), (a[0], y + t, a[1])], material, tn,
                        [(u0 + ci, 0), (u1 + ci, 0), (u1 + ci, h), (u0 + ci, h)])
                 M.face([(a[0], y + t, a[1]), (b[0], y + t, b[1]), (c[0], y + h - 0.02, c[1]), (d[0], y + h - 0.02, d[1])], material, tn * 1.04,
                        [(u0, 0), (u1, 0), (u1, r0 - r1 + 0.5), (u0, r0 - r1 + 0.5)])

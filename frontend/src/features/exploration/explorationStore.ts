@@ -94,7 +94,7 @@ export const useExploration = create<ExplorationState>((set, get) => ({
 }));
 
 /** Per-frame data lives outside React so moving never re-renders the page. */
-export const playerLive = { x: 0, y: 0, z: 0, yaw: 0, speed: 0 };
+export const playerLive = { x: 0, y: 0, z: 0, yaw: 0, speed: 0, bodyHeight: 1.7 };
 export const touchInput = { x: 0, y: 0, lookX: 0, lookY: 0 };
 export const lockControl: { request: () => void; release: () => void; interact: () => void } = {
   request: () => undefined,

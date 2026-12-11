@@ -41,6 +41,7 @@ export interface WorldShellProps {
   companion: ReactNode;
   /** Changing this value opens Chirag's panel (a new piece of feedback). */
   companionSignal?: unknown;
+  headerAction?: ReactNode;
   topExtra?: ReactNode;
   /** Lessons are running from the bundled copy because the server could not be reached. */
   offline?: boolean;
@@ -48,7 +49,7 @@ export interface WorldShellProps {
   openRail?: boolean;
 }
 
-export function WorldShell({ world, title, kicker, backTo, missions, activeMission, onMission, progress, objective, toolbar, scene, hud, rail, companion, companionSignal, topExtra, offline, openRail = false }: WorldShellProps) {
+export function WorldShell({ world, title, kicker, backTo, missions, activeMission, onMission, progress, objective, toolbar, scene, hud, rail, companion, companionSignal, topExtra, headerAction, offline, openRail = false }: WorldShellProps) {
   // One panel at a time (shared with the object inspector): see explorationStore.openPanel.
   const railOpen = useExploration((s) => s.panel) === "mission";
   const setRailOpen = (open: boolean) => useExploration.getState().openPanel(open ? "mission" : "none");
@@ -86,6 +87,7 @@ export function WorldShell({ world, title, kicker, backTo, missions, activeMissi
         </div>
         <div className="hidden min-w-0 flex-1 items-center gap-2 overflow-x-auto lg:flex">{topExtra}</div>
         <div className="ml-auto flex shrink-0 items-center gap-2">
+          {headerAction}
           {offline && (
             <span className="hidden items-center gap-1 rounded-full border border-amber-300/40 px-2 py-0.5 text-[11px] text-amber-200 sm:flex" title="The server could not be reached. The bundled lesson and the built-in tutor are in use; progress stays on this device.">
               <CloudOff size={12} aria-hidden /> Offline copy

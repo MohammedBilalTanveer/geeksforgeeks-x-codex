@@ -82,7 +82,7 @@ export function describeSite(p: SitePort, next: string | null): Record<string, s
 }
 
 // ------------------------------------------------------------------------------------------ ancient Egypt
-export type EgyptPlace = "giza" | "interior" | "nile" | "evidence";
+export type EgyptPlace = "aswan" | "karnak" | "giza" | "interior" | "nile" | "evidence";
 export interface EgyptPort extends InspectPort {
   store: StoreApi<EgyptState>;
   /** The place on screen, read after the page has rendered. */
@@ -92,7 +92,7 @@ export interface EgyptPort extends InspectPort {
   viewNote: Record<GizaView, string>;
   seasons: { id: Season; label: string; text: string }[];
 }
-const WORLD_OF: Record<EgyptPlace, string | null> = { giza: "giza", interior: "pyramid-interior", nile: "egypt-nile", evidence: null };
+const WORLD_OF: Record<EgyptPlace, string | null> = { karnak: "karnak", aswan: "aswan", giza: "giza", interior: "pyramid-interior", nile: "egypt-nile", evidence: null };
 
 export function egyptHandlers(p: EgyptPort): Handlers {
   const get = p.store.getState;
@@ -155,7 +155,7 @@ export function describeEgypt(p: EgyptPort, next: string | null): Record<string,
   const s = p.store.getState();
   const place = p.place();
   return compact({
-    place: place === "interior" ? "inside the Great Pyramid" : place === "nile" ? "the Nile valley" : place === "evidence" ? "evidence sorting" : "the Giza Plateau",
+    place: place === "karnak" ? "Karnak Hypostyle Hall" : place === "aswan" ? "Aswan Obelisk Quarry" : place === "interior" ? "inside the Great Pyramid" : place === "nile" ? "the Nile valley" : place === "evidence" ? "evidence sorting" : "the Giza Plateau",
     view: (place === "giza" || place === "interior") && (s.view === "walk" ? "walking" : "overview or cutaway model"),
     time_view: place === "giza" && s.gizaView,
     season: place === "nile" && s.season,

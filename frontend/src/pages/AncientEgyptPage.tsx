@@ -27,9 +27,13 @@ const NileScene = lazy(() => import("../components/history/EgyptScenes").then((m
 const PyramidScene = lazy(() => import("../components/history/EgyptScenes").then((m) => ({ default: m.PyramidScene })));
 const GizaOverview = lazy(() => import("../components/history/GizaWorld").then((m) => ({ default: m.GizaWorld })));
 
-type Place = "giza" | "interior" | "nile" | "evidence";
-const PLACE_MISSION: Record<string, string> = { giza: "egypt_giza", interior: "egypt_interior", nile: "egypt_nile", evidence: "egypt_evidence" };
-const placeOf = (mission: string | undefined): Place => (mission === "egypt_interior" || mission === "egypt_materials" ? "interior" : mission === "egypt_nile" ? "nile" : mission === "egypt_evidence" ? "evidence" : "giza");
+import { PyramidWalkReadout } from "../components/history/PyramidWalkReadout";
+import { EgyptPlaces } from "../components/history/EgyptPlaces";
+import { UpperEgyptScene, UPPER_SPOTS, UPPER_WORLDS, type Site } from "../worlds/UpperEgypt";
+
+type Place = Site | "giza" | "interior" | "nile" | "evidence";
+const PLACE_MISSION: Record<string, string> = { karnak: "egypt_karnak", aswan: "egypt_aswan", giza: "egypt_giza", interior: "egypt_interior", nile: "egypt_nile", evidence: "egypt_evidence" };
+const placeOf = (mission: string | undefined): Place => (mission === "egypt_karnak" ? "karnak" : mission === "egypt_aswan" ? "aswan" : mission === "egypt_interior" || mission === "egypt_materials" ? "interior" : mission === "egypt_nile" ? "nile" : mission === "egypt_evidence" ? "evidence" : "giza");
 
 export const SORT_CARDS = [
   { id: "c1", claim: "Khufu's name is painted in work-gang marks in the relieving chambers.", answer: "evidence", why: "The marks were found and recorded (Vyse, 1837)." },
@@ -157,13 +161,14 @@ export default function AncientEgyptPage() {
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [sort, setSort] = useState<Record<string, string>>({});
   const [sortChecked, setSortChecked] = useState(false);
+  const [beam, setBeam] = useState(true);
   const [webgl] = useState(hasWebGL);
   const { surface, failed } = useGizaTerrain();
   const placed = useMemo(() => (surface ? gizaPlaced(surface) : null), [surface]);
   const gizaSpots = placed?.spots ?? GIZA_SPOTS;
 
   const label = useCallback(
-    (id: string) => GIZA_SPOTS.find((g) => g.id === id)?.title ?? PYRAMID_SPOTS.find((s) => s.id === id)?.title ?? SEASONS.find((s) => s.id === id)?.label ?? (id === "sort-complete" ? "Sort all six claims correctly" : id),
+    (id: string) => GIZA_SPOTS.find((g) => g.id === id)?.title ?? PYRAMID_SPOTS.find((s) => s.id === id)?.title ?? [...UPPER_SPOTS.karnak, ...UPPER_SPOTS.aswan].find((s) => s.id === id)?.title ?? SEASONS.find((s) => s.id === id)?.label ?? (id === "sort-complete" ? "Sort all six claims correctly" : id),
     [],
   );
   const observed = useMemo(() => ({ view: gizaView, season }), [gizaView, season]);
@@ -187,8 +192,9 @@ export default function AncientEgyptPage() {
     useExploration.getState().inspect(null);
   }, [place, setView]);
 
+  const upper = place === "karnak" || place === "aswan" ? place : null;
+  const spots = upper ? UPPER_SPOTS[upper] : place === "interior" ? PYRAMID_SPOTS : place === "giza" ? gizaSpots : [];
   const interactables = useMemo<WorldInteractable[]>(() => {
-    const spots = place === "giza" ? gizaSpots : place === "interior" ? PYRAMID_SPOTS : [];
     return spots.map((s) => ({
       id: s.id,
       title: s.title,
@@ -204,9 +210,8 @@ export default function AncientEgyptPage() {
         } else m.inspect(s.id, s.title, s.facts[0]);
       },
     }));
-  }, [place, gizaSpots, m.inspect, m.setMission]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [spots, m.inspect, m.setMission]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const spots = place === "interior" ? PYRAMID_SPOTS : gizaSpots;
   const port: EgyptPort = {
     store,
     spots,
@@ -221,7 +226,7 @@ export default function AncientEgyptPage() {
   };
   useWorldActions({
     // The Nile valley and the evidence room have no walkable scene that would name their world.
-    conversationWorld: place === "nile" ? "egypt-nile" : place === "evidence" ? "egypt-evidence" : webgl ? null : place === "interior" ? "pyramid-interior" : "giza",
+    conversationWorld: upper ?? (place === "nile" ? "egypt-nile" : place === "evidence" ? "egypt-evidence" : webgl ? null : place === "interior" ? "pyramid-interior" : "giza"),
     controls: egyptControls(port),
     describe: () => describeEgypt(port, m.missing[0] ? label(m.missing[0]) : null),
     closePanel: closeTopPanel,
@@ -229,7 +234,7 @@ export default function AncientEgyptPage() {
     showHint: m.showHint,
   });
   const target = spots.find((s) => s.id === m.missing[0]);
-  const objective = target && (place === "giza" || place === "interior") ? { pos: target.pos, label: target.title } : null;
+  const objective = target && (upper || place === "giza" || place === "interior") ? { pos: target.pos, label: target.title } : null;
 
   const chooseView = (v: GizaView) => {
     store.setState({ gizaView: v });
@@ -260,12 +265,15 @@ export default function AncientEgyptPage() {
     if (sortChecked && sortCorrect) m.visit("sort-complete");
   }, [sortChecked, sortCorrect]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  const focusedId = useExploration((s) => s.inspectingId);
+  const focusedSpot = spots.find((s) => s.id === focusedId);
   const fallback = (
     <div className="absolute inset-0 overflow-y-auto p-4 pb-40 pt-24">
       <div className="mx-auto max-w-xl">
         <div className="mb-3 h-20">
           <SceneFailed />
         </div>
+        {focusedSpot && m.lesson && <FactCards lesson={m.lesson} ids={focusedSpot.facts} />}
         <ul className="grid gap-2">
           {interactables.map((i) => (
             <li key={i.id}>
@@ -279,11 +287,17 @@ export default function AncientEgyptPage() {
       </div>
     </div>
   );
-  const walk = webgl && view === "walk" && ((place === "giza" && placed && !failed) || place === "interior");
-  const def = place === "interior" ? PYRAMID_WORLD : placed?.def;
+  const walk = webgl && view === "walk" && ((place === "giza" && placed && !failed) || place === "interior" || upper !== null);
+  const def = upper ? UPPER_WORLDS[upper] : place === "interior" ? PYRAMID_WORLD : placed?.def;
 
   let scene: JSX.Element;
   if (!webgl) scene = fallback;
+  else if (walk && upper && def)
+    scene = (
+      <ExplorationCanvas key={upper} def={def} interactables={interactables} fallback={fallback} fog={["#dbcab0", 58, 165]} far={240} exposure={1.03}>
+        <UpperEgyptScene site={upper} />
+      </ExplorationCanvas>
+    );
   else if (walk && place === "giza" && surface && def)
     scene = (
       <ExplorationCanvas key="giza" def={def} interactables={interactables} fallback={fallback} background="#dfd3bc" fog={["#e2d5bd", 500, 3400]} far={6000} near={0.1} objective={objective?.pos ?? null} beaconHeight={60} exposure={1.05}>
@@ -293,7 +307,7 @@ export default function AncientEgyptPage() {
   else if (walk && place === "interior")
     scene = (
       <ExplorationCanvas key="interior" def={PYRAMID_WORLD} interactables={interactables} fallback={fallback} background="#0d0a07" fog={["#0d0a07", 10, 46]} far={90} near={0.04} fov={74} exposure={1.35}>
-        <PyramidWalkScene />
+        <PyramidWalkScene beam={beam} />
       </ExplorationCanvas>
     );
   else
@@ -328,6 +342,7 @@ export default function AncientEgyptPage() {
         <button className="chip chip-off" onClick={() => setView(view === "walk" ? "model" : "walk")}>
           {view === "walk" ? <Layers size={14} aria-hidden /> : <Footprints size={14} aria-hidden />} {view === "walk" ? "Cutaway" : "Back inside"}
         </button>
+        {view === "walk" && <button className={`chip ${beam ? "chip-on" : "chip-off"}`} aria-pressed={beam} onClick={() => setBeam(!beam)}>Walking light</button>}
         <button className={`chip ${showVoids ? "chip-on" : "chip-off"}`} aria-pressed={showVoids} onClick={toggleVoids} title="Spaces detected by muon imaging: shown on the section only, never walkable">
           <ScanEye size={14} aria-hidden /> Detected voids
         </button>
@@ -447,7 +462,8 @@ export default function AncientEgyptPage() {
     <WorldShell
       world="egypt"
       kicker={`Ancient Egypt · ${m.lesson?.grades ?? "Classes 6-8"}`}
-      title={place === "giza" ? "The Giza Plateau" : place === "interior" ? "Inside the Great Pyramid" : place === "nile" ? "The Nile Valley" : "How Do We Know?"}
+      headerAction={<EgyptPlaces current={place} select={(id) => m.setMission(PLACE_MISSION[id])} />}
+      title={upper ? UPPER_WORLDS[upper].title : place === "giza" ? "The Giza Plateau" : place === "interior" ? "Inside the Great Pyramid" : place === "nile" ? "The Nile Valley" : "How Do We Know?"}
       backTo={{ to: "/history", label: "History" }}
       missions={m.missions}
       activeMission={m.lm?.id}
@@ -458,10 +474,10 @@ export default function AncientEgyptPage() {
       offline={m.offline}
       openRail={place === "nile" || place === "evidence"}
       scene={scene}
-      hud={walk && def ? <ExplorationHUD key={def.id} def={def} interactables={interactables} inspect={inspect} objective={place === "giza" ? objective : null} visited={m.visited} map={place === "interior" ? sectionMap : undefined} /> : undefined}
+      hud={walk && def ? <><ExplorationHUD key={def.id} def={def} interactables={interactables} inspect={inspect} objective={place === "giza" || upper ? objective : null} visited={m.visited} map={place === "interior" ? sectionMap : undefined} />{place === "interior" && <PyramidWalkReadout />}</> : undefined}
       companionSignal={m.guide.feedback}
       rail={rail}
-      companion={<Companion m={m} intro={place === "interior" ? "Take your time. Inspect each passage and chamber, and I will ask you about the one you are in." : "Explore the plateau. When you inspect a monument, I will ask you about it."} />}
+      companion={<Companion m={m} intro={upper ? UPPER_WORLDS[upper].intro : place === "interior" ? "Take your time. Inspect each passage and chamber, and I will ask you about the one you are in." : "Explore the plateau. When you inspect a monument, I will ask you about it."} />}
     />
   );
 }

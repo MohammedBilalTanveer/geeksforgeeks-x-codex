@@ -282,6 +282,7 @@ function PlayerController() {
     playerLive.z = p.pos.z;
     playerLive.yaw = yaw;
     playerLive.speed = tmp.vel.length();
+    playerLive.bodyHeight = p.bodyHeight;
 
     // focus test ten times a second is plenty
     focusClock.current += dt;

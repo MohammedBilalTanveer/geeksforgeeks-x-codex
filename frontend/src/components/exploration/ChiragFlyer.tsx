@@ -127,7 +127,7 @@ export function ChiragFlyer({ tight = false }: { tight?: boolean }) {
   if (!enabled) return null;
   return (
     <>
-      <group ref={group} name="chirag-companion" scale={tight ? 0.5 : 0.85}>
+      <group ref={group} name="chirag-companion" scale={tight ? 0.28 : 0.85}>
         <mesh material={mats.body} castShadow>
           <sphereGeometry args={[0.2, 24, 16]} />
         </mesh>

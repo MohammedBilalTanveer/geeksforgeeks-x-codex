@@ -500,6 +500,46 @@
    "summary": "Inside the Great Pyramid you can walk the mapped passages: the Descending Passage, the Grand Gallery and the King's Chamber."
   },
   {
+   "id": "history.egypt.karnak",
+   "title": "Karnak Hypostyle Hall",
+   "subject": "history",
+   "module": "egypt",
+   "route": "/history/ancient-egypt?place=karnak",
+   "status": "available",
+   "world_id": "karnak",
+   "tour_id": "karnak_hall",
+   "start_waypoint": "nave",
+   "aliases": [
+    "karnak",
+    "karnak temple",
+    "hypostyle hall",
+    "luxor"
+   ],
+   "related": [],
+   "closest": null,
+   "summary": "Walk between papyrus-shaped columns and see how high windows brought daylight into the hall."
+  },
+  {
+   "id": "history.egypt.aswan",
+   "title": "Aswan Obelisk Quarry",
+   "subject": "history",
+   "module": "egypt",
+   "route": "/history/ancient-egypt?place=aswan",
+   "status": "available",
+   "world_id": "aswan",
+   "tour_id": "aswan_quarry",
+   "start_waypoint": "shaft",
+   "aliases": [
+    "aswan",
+    "obelisk quarry",
+    "unfinished obelisk",
+    "aswan quarry"
+   ],
+   "related": [],
+   "closest": null,
+   "summary": "Walk beside the Unfinished Obelisk and inspect the stone that kept it in its quarry."
+  },
+  {
    "id": "history.egypt.nile",
    "title": "The Nile valley",
    "subject": "history",
@@ -916,6 +956,10 @@
     "label": "North of the Great Pyramid"
    },
    {
+    "id": "masonry",
+    "label": "Base of the north face"
+   },
+   {
     "id": "stair",
     "label": "Stair to the pyramid entrance"
    },
@@ -946,6 +990,34 @@
    {
     "id": "south",
     "label": "South-west viewpoint"
+   }
+  ],
+  "karnak": [
+   {
+    "id": "nave",
+    "label": "Central aisle"
+   },
+   {
+    "id": "buds",
+    "label": "Papyrus capitals"
+   },
+   {
+    "id": "windows",
+    "label": "Clerestory windows"
+   }
+  ],
+  "aswan": [
+   {
+    "id": "shaft",
+    "label": "Obelisk shaft"
+   },
+   {
+    "id": "fissure",
+    "label": "Fissure in the stone"
+   },
+   {
+    "id": "tip",
+    "label": "Tapered tip"
    }
   ],
   "pyramid-interior": [

@@ -11,7 +11,9 @@ import { FIELD_TRIPS } from "../geography/field";
 import { TOURS } from "./tourCatalog";
 import { useTour } from "./tourStore";
 
-const WORLDS = Object.fromEntries([MOHENJO, DHOLAVIRA_WORLD, SANCHI_WORLD, GIZA_BASE, PYRAMID_WORLD, LAB].map((w) => [w.id, w]));
+import { UPPER_WORLDS } from "../../worlds/UpperEgypt";
+
+const WORLDS = Object.fromEntries([...Object.values(UPPER_WORLDS), MOHENJO, DHOLAVIRA_WORLD, SANCHI_WORLD, GIZA_BASE, PYRAMID_WORLD, LAB].map((w) => [w.id, w]));
 const LESSONS = (offline as unknown as { lessons: Record<string, { facts: { id: string; text: string }[] }> }).lessons;
 
 describe("tour catalogue", () => {

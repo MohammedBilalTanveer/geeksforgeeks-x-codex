@@ -6,6 +6,7 @@ import offline from "../content/offline/lessons.json";
 import { offlineElectricity, offlineGuide, offlineLesson } from "../features/tutor/offlineTutor";
 import { DHOLAVIRA_WALK_SPOTS, DHOLAVIRA_WORLD, SANCHI_WALK_SPOTS, SANCHI_WORLD } from "../worlds/IndiaSiteWorlds";
 import { GIZA_SPOTS, PYRAMID_SPOTS, PYRAMID_WORLD } from "../worlds/EgyptWorlds";
+import { UPPER_SPOTS } from "../worlds/UpperEgypt";
 import { LAB } from "../worlds/LabWorld";
 import { MOHENJO, MOHENJO_SPOTS } from "../worlds/MohenjoDaroWorld";
 import { CELL_PARTS } from "../features/lab/simulations";
@@ -41,6 +42,8 @@ describe("walkable worlds and lessons agree", () => {
     { lesson: "history-india-dholavira", spots: DHOLAVIRA_WALK_SPOTS, missions: ["dholavira_water"] },
     { lesson: "history-india-sanchi", spots: SANCHI_WALK_SPOTS, missions: ["sanchi_phases"] },
     { lesson: "history-ancient-egypt", spots: GIZA_SPOTS, missions: ["egypt_giza"] },
+    { lesson: "history-ancient-egypt", spots: UPPER_SPOTS.karnak, missions: ["egypt_karnak"] },
+    { lesson: "history-ancient-egypt", spots: UPPER_SPOTS.aswan, missions: ["egypt_aswan"] },
     { lesson: "history-ancient-egypt", spots: PYRAMID_SPOTS, missions: ["egypt_interior", "egypt_materials"] },
   ];
   it.each(worlds)("$lesson $missions: every required visit can be made and every fact exists", ({ lesson, spots, missions }) => {

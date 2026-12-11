@@ -71,6 +71,32 @@ export const TOURS: GuidedTour[] = [
     estimatedMinutes: 10,
   },
   {
+    id: "karnak_hall",
+    topicId: "history.egypt.karnak", worldId: "karnak", lessonId: "history-ancient-egypt",
+    title: "Walk the column hall",
+    intro: `Start in the central aisle and compare the columns on either side. ${WALK}`,
+    stops: [
+      { id: "nave", waypointId: "nave", title: "Central aisle", facts: ["nave"] },
+      { id: "buds", waypointId: "buds", title: "Papyrus capitals", facts: ["buds"], question: "Which columns look like open flowers?" },
+      { id: "windows", waypointId: "windows", title: "High windows", facts: ["windows"], question: "How did the roof heights help light enter?" },
+    ],
+    completion: "You have followed the daylight from the high windows down into the hall.",
+    supportedLanguages: ["en"], estimatedMinutes: 3,
+  },
+  {
+    id: "aswan_quarry",
+    topicId: "history.egypt.aswan", worldId: "aswan", lessonId: "history-ancient-egypt",
+    title: "Trace the unfinished obelisk",
+    intro: `Follow the full length of the stone where it lies in the quarry. ${WALK}`,
+    stops: [
+      { id: "shaft", waypointId: "shaft", title: "The shaft", facts: ["shaft"] },
+      { id: "fissure", waypointId: "fissure", title: "A fissure", facts: ["fissure"], question: "Why would this flaw matter in a single stone?" },
+      { id: "tip", waypointId: "tip", title: "The point", facts: ["tip"] },
+    ],
+    completion: "You have traced the obelisk from its broad base to its tapered point.",
+    supportedLanguages: ["en"], estimatedMinutes: 3,
+  },
+  {
     id: "giza_intro",
     topicId: "history.egypt.giza",
     worldId: "giza",
