@@ -42,8 +42,14 @@ def core_pyramid(name, base, full_h, y0, y1, course, material, rough=0.25, seg=2
         for side in range(4):
             ca, sa = [(1, 0), (0, 1), (-1, 0), (0, -1)][side]
             T = lambda u, r: (u * ca + r * sa, u * -sa + r * ca)  # along, outward -> x, z
+            def joint(j):
+                offset = 0
+                if y < 14 and 0 < j < n:
+                    offset = 0.38 * math.sin(ci + side) + 0.15 * math.sin(2.1 * j + ci)
+                return -r0 + 2 * r0 * (j + offset) / n
+
             for i in range(n):
-                u0, u1 = -r0 + 2 * r0 * i / n, -r0 + 2 * r0 * (i + 1) / n
+                u0, u1 = joint(i), joint(i + 1)
                 o = rough * (R.random() - 0.55)
                 if R.random() < 0.035:
                     o -= R.uniform(0.2, 0.55)  # weathered or robbed block
@@ -61,10 +67,15 @@ def core_pyramid(name, base, full_h, y0, y1, course, material, rough=0.25, seg=2
                              point(u1 - chip * 0.5, 0, t - chip), point(u0 + chip * 1.4, 0, t - chip * 0.7)]
                     rim = [point(u0, -chip, -0.04), point(u1, -chip, -0.04),
                            point(u1, -chip, t), point(u0, -chip, t)]
-                    M.face(front, material, tn)
+                    # Project in stone-scale coordinates so adjacent blocks sample different grain.
+                    def stone_uv(vertices):
+                        return [(ca * x - sa * z + ci + 0.25 * (i % 3), yy + 0.35 * (i % 5))
+                                for x, yy, z in vertices]
+                    M.face(front, material, tn, stone_uv(front))
                     for j, edge_shade in enumerate((0.70, 0.84, 1.06, 0.88)):
                         k2 = (j + 1) % 4
-                        M.face([rim[j], rim[k2], front[k2], front[j]], material, tn * edge_shade)
+                        edge = [rim[j], rim[k2], front[k2], front[j]]
+                        M.face(edge, material, tn * edge_shade, stone_uv(edge))
                     a, b = T(u0, r0 + o - chip), T(u1, r0 + o - chip)
                     M.face([point(u0, -0.62, -0.09), point(u1, -0.62, -0.09),
                             point(u1, -0.62, t), point(u0, -0.62, t)], material, tn * 0.69)

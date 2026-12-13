@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { FollowSun, useCollision } from "../components/exploration/ExplorationCanvas";
@@ -23,7 +23,7 @@ const KARNAK: WorldDef = {
 const ASWAN: WorldDef = {
   id: "aswan", title: "Aswan Obelisk Quarry", subject: "history",
   intro: "Follow the pink granite shaft along the quarry floor. Look for the fissure crossing its surface and follow the narrowing stone to its tip.",
-  spawn: { pos: [-8, 0.1, 27], yaw: 16, pitch: -0.01 },
+  spawn: { pos: [-6.3, 5.35, 24], yaw: 20, pitch: -0.30 },
   scaleNote: "A schematic quarry with a roughly 42-metre obelisk. The trench, fissure and surrounding outcrops illustrate features of the site. Their positions are approximate.",
   waypoints: [
     { id: "shaft", label: "Obelisk shaft", pos: [-5, 0.1, 17], yaw: 62 },
@@ -89,7 +89,7 @@ function hall() {
   // Preserve a roof section at the far end, leaving the profiles visible from the aisle.
   for (const x of [4, 12, 20]) stone.push(box(7.97, 0.8, 11, x, 22.8, 0));
   const walls = [box(1.6, 7, 16, 25.8, 3.5, -15), box(1.6, 7, 16, 25.8, 3.5, 15)];
-  return { stone: mergeGeometries([...stone, ...walls]), collision: [...solids, ...walls], detail: null };
+  return { stone: mergeGeometries([...stone, ...walls]), collision: [...solids, ...walls], obelisk: null, detail: null };
 }
 
 // A sequence of rectangular cross sections makes a single tapered shaft continuous with its bed.
@@ -115,7 +115,16 @@ function shaft() {
 
 function quarry() {
   const stone = shaft();
-  const outcrops: THREE.BufferGeometry[] = [];
+  // A shelf above the trench slopes down to the inspection path beside the shaft.
+  const shelf = new THREE.BoxGeometry(5.4, 1, 28, 1, 1, 28).toNonIndexed();
+  const vertices = shelf.attributes.position;
+  for (let i = 0; i < vertices.count; i++) {
+    const z = vertices.getZ(i) + 20;
+    const height = Math.min(5.25, Math.max(0, (z - 6) * 0.32));
+    vertices.setXYZ(i, vertices.getX(i) - 7.1, vertices.getY(i) > 0 ? height : -0.15, z);
+  }
+  shelf.computeVertexNormals();
+  const outcrops: THREE.BufferGeometry[] = [shelf];
   for (const side of [-1, 1]) {
     for (let i = 0; i < 14; i++) {
       const z = i * 4.9 - 32, wave = Math.sin(i * 2.92 + side);
@@ -124,21 +133,56 @@ function quarry() {
       for (let tier = 0; tier < 2; tier++) {
         const rock = new THREE.IcosahedronGeometry(1, 1);
         rock.rotateY(i * 0.81).scale(3.8 + tier, height * (0.48 + tier * 0.53), 4.2);
-        rock.translate(side * (10 + wave + tier * 3), 0.05, z);
+        rock.translate(side * (11 + wave + tier * 3), 0.05, z);
         outcrops.push(rock);
       }
     }
   }
   // A fissure crosses the top and continues down the face nearest the path.
   const crack = new THREE.CatmullRomCurve3([[-1.825, 0.15, 3.5], [-1.80, 1.43, 3.25], [-1.79, 2.421, 3.8], [-1.25, 2.422, 3.62], [-0.6, 2.416, 3.0], [0.2, 2.408, 2.58], [1, 2.41, 2.75], [1.77, 2.4, 2.1]].map((v) => new THREE.Vector3(...v)), false, "centripetal", 0.2);
-  return { stone: mergeGeometries([stone, ...outcrops]), collision: [stone, ...outcrops], detail: new THREE.TubeGeometry(crack, 24, 0.034, 5, false) };
+  for (const rock of outcrops) {
+    const { position, normal, uv } = rock.attributes;
+    for (let i = 0; i < position.count; i++) {
+      const top = Math.abs(normal.getY(i)) > 0.65;
+      const side = Math.abs(normal.getX(i)) > Math.abs(normal.getZ(i));
+      uv.setXY(i, (top || !side ? position.getX(i) : position.getZ(i)) / 3, (top ? position.getZ(i) : position.getY(i)) / 3);
+    }
+  }
+  return { stone: mergeGeometries(outcrops), obelisk: stone, collision: [stone, ...outcrops], detail: new THREE.TubeGeometry(crack, 24, 0.034, 5, false) };
+}
+
+function ObeliskStone({ geometry }: { geometry: THREE.BufferGeometry }) {
+  // Mottled feldspar, quartz and small dark inclusions at a centimetre-scale repeat.
+  const granite = useMemo(() => {
+    const size = 192;
+    const data = new Uint8Array(size * size * 4);
+    let seed = 291;
+    const random = () => ((seed = (1664525 * seed + 1013904223) >>> 0) / 4294967296);
+    for (let i = 0; i < data.length; i += 4) {
+      const grain = random();
+      const [r, g, b] = grain < 0.12 ? [108, 92, 85] : grain > 0.76 ? [217, 199, 184] : [196, 149, 131];
+      const shade = 0.85 + 0.15 * random();
+      data.set([r * shade, g * shade, b * shade, 255], i);
+    }
+    const map = new THREE.DataTexture(data, size, size);
+    map.wrapS = map.wrapT = THREE.RepeatWrapping;
+    map.repeat.set(3, 3);
+    map.colorSpace = THREE.SRGBColorSpace;
+    map.generateMipmaps = true;
+    map.minFilter = THREE.LinearMipMapLinearFilter;
+    map.magFilter = THREE.LinearFilter;
+    map.needsUpdate = true;
+    return map;
+  }, []);
+  useEffect(() => () => granite.dispose(), [granite]);
+  return <mesh geometry={geometry} castShadow receiveShadow><meshStandardMaterial map={granite} roughness={0.94} /></mesh>;
 }
 
 export function UpperEgyptScene({ site }: { site: Site }) {
   const karnak = site === "karnak";
   const kit = useMemo(() => karnak ? hall() : quarry(), [karnak]);
-  const stone = usePbr(karnak ? "old_sandstone_02" : "rock_face");
-  const ground = usePbr(karnak ? "sandstone_blocks_08" : "rocky_terrain_02", [36, 36]);
+  const stone = usePbr(karnak ? "old_sandstone_02" : "sandstone_cracks");
+  const ground = usePbr(karnak ? "sandstone_blocks_08" : "aerial_sand", [36, 36]);
   const collision = useMemo(() => [box(72, 1, 78, 0, -0.51, 0), ...kit.collision,
     box(1, 9, 78, -36, 4, 0), box(1, 9, 78, 36, 4, 0), box(72, 9, 1, 0, 4, -39), box(72, 9, 1, 0, 4, 39)], [kit]);
   useCollision(collision);
@@ -147,7 +191,8 @@ export function UpperEgyptScene({ site }: { site: Site }) {
     <hemisphereLight args={["#fff0d3", "#997356", 0.52]} />
     <FollowSun dir={karnak ? [-0.55, 0.85, -0.55] : [-0.54, 0.65, 0.63]} intensity={3.1} color="#ffe5bd" range={62} />
     <mesh rotation-x={-Math.PI / 2} receiveShadow><planeGeometry args={[230, 230]} /><meshStandardMaterial {...ground} color={karnak ? "#ead5b0" : "#cfa18a"} /></mesh>
-    <mesh geometry={kit.stone} castShadow receiveShadow><meshStandardMaterial {...stone} color={karnak ? "#efd6ab" : "#cf9385"} roughness={0.92} /></mesh>
+    <mesh geometry={kit.stone} castShadow receiveShadow><meshStandardMaterial {...stone} color={karnak ? "#efd6ab" : "#cdaba7"} roughness={0.92} /></mesh>
+    {kit.obelisk && <ObeliskStone geometry={kit.obelisk} />}
     {kit.detail && <mesh geometry={kit.detail}><meshStandardMaterial color="#513d38" roughness={1} /></mesh>}
   </>;
 }

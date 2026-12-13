@@ -462,7 +462,7 @@ export default function AncientEgyptPage() {
     <WorldShell
       world="egypt"
       kicker={`Ancient Egypt · ${m.lesson?.grades ?? "Classes 6-8"}`}
-      headerAction={<EgyptPlaces current={place} select={(id) => m.setMission(PLACE_MISSION[id])} />}
+      headerAction={<EgyptPlaces current={place} />}
       title={upper ? UPPER_WORLDS[upper].title : place === "giza" ? "The Giza Plateau" : place === "interior" ? "Inside the Great Pyramid" : place === "nile" ? "The Nile Valley" : "How Do We Know?"}
       backTo={{ to: "/history", label: "History" }}
       missions={m.missions}
