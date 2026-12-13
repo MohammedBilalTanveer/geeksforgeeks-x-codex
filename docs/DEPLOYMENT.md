@@ -24,7 +24,16 @@ The only code that decides the API location is `apiUrl()` in `frontend/src/api/c
 
 ---
 
-## Step 1: Push to a public GitHub repository
+## Hosting environment files
+
+| Local file | Dashboard | Replace the placeholder with |
+|---|---|---|
+| `deploy/render/.env` | Render service → Environment | Your Vercel HTTPS origin in `CORS_ORIGINS` |
+| `deploy/vercel/.env` | Vercel project → Environment Variables → Production | Your Render HTTPS origin in `VITE_API_BASE_URL` |
+
+On a fresh checkout, copy each provider’s `.env.example` to `.env` in the same directory. Replace the `.invalid` placeholders with your assigned origins and enter or import the values in the corresponding dashboard. The Blueprint supplies the Render defaults and prompts for the frontend origin. Keep optional API keys in Render’s environment. Local Docker and Vite use their own settings.
+
+## Step 1: Connect the Git repository
 
 Push the complete repository, including `docker-compose.yml`, `render.yaml` and `frontend/vercel.json`. Do not push a `.env` file; it is git-ignored.
 
@@ -39,7 +48,7 @@ Deploy the backend first, because the frontend needs its URL.
    - Service `seekhscape-api`, runtime **Docker**, plan **free**, region **Singapore**.
    - **Root Directory `backend`**, **Dockerfile path `./Dockerfile`**, **Docker context `.`** (both relative to `backend`).
    - **Health check path `/api/health`**.
-3. Apply. Render builds `backend/Dockerfile` and starts `uvicorn` on the `PORT` that Render provides.
+3. When prompted for `CORS_ORIGINS`, enter your exact Vercel production origin. If you are creating Render first, use the reserved placeholder from the Render template and replace it in Step 4. Apply the Blueprint. Render builds `backend/Dockerfile` and starts `uvicorn` on the `PORT` it provides.
 4. Wait until the deploy shows **Live** and the health check passes.
 5. Record the service URL, shown as `https://<service-name>.onrender.com`. Open `https://<service-name>.onrender.com/api/health` in a browser; it should return `{"status":"ok","service":"seekhscape-api"}`.
 
@@ -61,13 +70,13 @@ This method is separate from the Blueprint. Use one or the other, not both, or y
 | Variable | Value | Notes |
 |---|---|---|
 | `APP_ENV` | `production` | Set by the Blueprint |
-| `CORS_ORIGINS` | `http://localhost:5173,http://localhost:3000,https://<your-project>.vercel.app` | **Append your exact Vercel origin after Step 3**: scheme and host, no path, no trailing slash. Never `*`. |
+| `CORS_ORIGINS` | `https://<your-project>.vercel.app` | Enter the frontend origin at Blueprint creation. For an existing service, set it in the Render Environment tab. |
 | `CORS_ORIGIN_REGEX` | empty, or e.g. `^https://<project>-[a-z0-9-]+-<team>\.vercel\.app$` | Optional. Only if you want Vercel preview deployments to call the API. Keep it narrow. |
 | `LLM_PROVIDER` | `rules` | Offline rules tutor. Set to `gemini` only together with a key. |
 | `WISPR_API_ENABLED` | `false` | Keep `false` until Wispr approves API access and issues a key |
 | `DATABASE_URL` | `sqlite:////app/data/seekhscape.db` | See the storage note below |
 | `GEMINI_API_KEY` | *(not set)* | **Secret.** Add it in Render → Environment only when you have a valid key, together with `LLM_PROVIDER=gemini`. |
-| `GEMINI_MODEL` | `gemini-3.5-flash-lite` | Has a free tier. Gemini 2.5 models return 404 for new accounts, and the tutor then silently uses its built-in rules. |
+| `GEMINI_MODEL` | `gemini-3.5-flash-lite` | Optional. Select a model available to your Gemini account when enabling the provider. |
 | `OPENAI_ENABLED`, `OPENAI_API_KEY`, `OPENAI_MODEL` | `true`, **secret**, `gpt-4.1-mini` | Optional. Billed by OpenAI. |
 | `WISPR_ORG_API_KEY` | *(not set)* | **Secret.** Add it manually only after Wispr API approval, then set `WISPR_API_ENABLED=true`. |
 
@@ -77,7 +86,7 @@ The backend starts with none of the secrets present.
 
 1. In Vercel choose **Add New → Project** and import the same GitHub repository.
 2. **Root Directory:** click *Edit* and select **`frontend`**.
-3. Vercel should detect **Vite**. `frontend/vercel.json` pins these settings:
+3. Vercel detects **Vite** and reads Node.js 22.x from `frontend/package.json`. `frontend/vercel.json` configures the build.
    - Install command `npm ci` (uses the committed `package-lock.json`; npm stays the package manager)
    - Build command `npm run build` (`tsc -b && vite build`)
    - Output directory `dist`
@@ -89,11 +98,11 @@ The backend starts with none of the secrets present.
 ## Step 4: Connect them
 
 1. Copy the exact Vercel production origin (`https://<project>.vercel.app`).
-2. In Render → service → **Environment**, append it to `CORS_ORIGINS` and save. Render redeploys or restarts the service. If it does not, use **Manual Deploy → Deploy latest commit**.
+2. In Render → service → **Environment**, set `CORS_ORIGINS` to that origin and save. Redeploy the service to apply the change.
 3. If you changed `VITE_API_BASE_URL` after the first Vercel build, **redeploy the frontend**. Vite reads it at build time only.
 4. Smoke-test the live site:
    1. `https://<service>.onrender.com/api/health` returns 200.
-   2. Open the Vercel URL. The landing page should show **Enter the Electricity Lab** after the server wakes up (see cold starts below).
+   2. Open the Vercel URL and directly refresh `/history/ancient-egypt?place=nile`. Enter the village, switch to Harvest and inspect the grain store.
    3. Mission loading: the briefing for "Light It Up" appears.
    4. Circuit: connect battery + → switch, switch → bulb, bulb → battery − and close the switch. The bulb glows.
    5. Tutor: type an explanation and submit. Feedback appears from the "built-in rules" tutor.
@@ -104,7 +113,7 @@ The backend starts with none of the secrets present.
 - The Render free web service has an **ephemeral filesystem**. The SQLite file at `/app/data/seekhscape.db` is wiped on every redeploy, restart and spin-down. Do not expect server-side progress to persist there.
 - The demo still works when the database resets. Each browser keeps its own anonymous progress in `localStorage`, and the server database is only a best-effort record.
 - Local Docker is unaffected. It keeps data in the named volume `seekhscape_data`.
-- If durable shared server-side data is needed later, point `DATABASE_URL` at PostgreSQL (for example a Render PostgreSQL instance) and add the `psycopg` driver to `requirements.txt`. The SQLAlchemy layer already reads `DATABASE_URL`. This is not required for the prototype.
+- For durable SQLite data, choose a paid Render web service with a persistent disk mounted at `/app/data` before students start saving progress. The supplied database URL points there.
 
 ## Troubleshooting
 
@@ -131,5 +140,3 @@ Open `http://localhost:3000`. The health check is at `http://localhost:3000/api/
 ## Security headers
 
 Docker serves them from `frontend/security-headers.conf`, Vercel from `frontend/vercel.json`. Vercel's Content-Security-Policy allows API calls to `https://*.onrender.com`. If the API moves to another domain, change both files, or the browser will block it.
-
-The current live site uses `https://seekhscape.onrender.com` (Render service `SEEKHSCAPE`) as `VITE_API_BASE_URL`.
