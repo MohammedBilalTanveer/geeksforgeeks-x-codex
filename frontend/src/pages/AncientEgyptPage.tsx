@@ -20,6 +20,7 @@ import { closeTopPanel, explainInspected } from "../features/worldActions/common
 import { describeEgypt, egyptControls, type EgyptPort } from "../features/worldActions/historyActions";
 import { createEgyptStore } from "../features/worldActions/stores";
 import { GIZA_SPOTS, gizaPlaced, GizaWalkScene, PYRAMID_SPOTS, PYRAMID_WORLD, PyramidWalkScene, useGizaTerrain } from "../worlds/EgyptWorlds";
+import { NILE_SPOTS, NILE_WORLD, NileWalkScene, SEASON_VIEW } from "../worlds/NileValley";
 import type { Season } from "../components/history/EgyptScenes";
 
 // Reference models kept as optional overview / section views.
@@ -128,7 +129,21 @@ function Timeline() {
   );
 }
 
-/** Schematic cross-section of the Nile valley showing the season's water level. Not to scale. */
+function SeasonSwitch({ season, choose }: { season: Season; choose: (s: Season) => void }) {
+  return <div role="group" aria-label="Change Nile season" className="inline-flex gap-1 rounded-xl border border-amber-200/25 bg-stone-950/95 p-1 shadow-lg">
+    {SEASONS.map((s, i) => <button key={s.id} aria-label={s.label} aria-pressed={season === s.id} onClick={() => choose(s.id)}
+      className={`min-h-10 rounded-lg px-3 text-xs font-semibold focus-visible:outline-2 focus-visible:outline-white ${s.id === season ? "bg-amber-200 text-stone-950" : "text-stone-100 hover:bg-white/15"}`}>
+      {["Flood", "Growing", "Harvest"][i]}
+    </button>)}
+  </div>;
+}
+
+function NileWalkControls({ season, choose }: { season: Season; choose: (s: Season) => void }) {
+  const visible = useExploration((s) => s.mode === "explore" && s.panel === "none");
+  return visible ? <div className="absolute left-2 top-20 z-10"><SeasonSwitch season={season} choose={choose} /></div> : null;
+}
+
+/** Schematic cross-section of the valley at the selected water level. */
 function NileSection({ season }: { season: Season }) {
   const water = season === "akhet" ? 40 : season === "peret" ? 58 : 64;
   const fieldColor = season === "akhet" ? "#6b8f9c" : season === "peret" ? "#4d8b31" : "#c9a74c";
@@ -168,7 +183,7 @@ export default function AncientEgyptPage() {
   const gizaSpots = placed?.spots ?? GIZA_SPOTS;
 
   const label = useCallback(
-    (id: string) => GIZA_SPOTS.find((g) => g.id === id)?.title ?? PYRAMID_SPOTS.find((s) => s.id === id)?.title ?? [...UPPER_SPOTS.karnak, ...UPPER_SPOTS.aswan].find((s) => s.id === id)?.title ?? SEASONS.find((s) => s.id === id)?.label ?? (id === "sort-complete" ? "Sort all six claims correctly" : id),
+    (id: string) => GIZA_SPOTS.find((g) => g.id === id)?.title ?? PYRAMID_SPOTS.find((s) => s.id === id)?.title ?? [...UPPER_SPOTS.karnak, ...UPPER_SPOTS.aswan, ...NILE_SPOTS].find((s) => s.id === id)?.title ?? SEASONS.find((s) => s.id === id)?.label ?? (id === "sort-complete" ? "Sort all six claims correctly" : id),
     [],
   );
   const observed = useMemo(() => ({ view: gizaView, season }), [gizaView, season]);
@@ -193,7 +208,7 @@ export default function AncientEgyptPage() {
   }, [place, setView]);
 
   const upper = place === "karnak" || place === "aswan" ? place : null;
-  const spots = upper ? UPPER_SPOTS[upper] : place === "interior" ? PYRAMID_SPOTS : place === "giza" ? gizaSpots : [];
+  const spots = place === "nile" ? NILE_SPOTS : upper ? UPPER_SPOTS[upper] : place === "interior" ? PYRAMID_SPOTS : place === "giza" ? gizaSpots : [];
   const interactables = useMemo<WorldInteractable[]>(() => {
     return spots.map((s) => ({
       id: s.id,
@@ -225,7 +240,7 @@ export default function AncientEgyptPage() {
     seasons: SEASONS,
   };
   useWorldActions({
-    // The Nile valley and the evidence room have no walkable scene that would name their world.
+    // Keep the same conversation context in the walkable, overview and text views.
     conversationWorld: upper ?? (place === "nile" ? "egypt-nile" : place === "evidence" ? "egypt-evidence" : webgl ? null : place === "interior" ? "pyramid-interior" : "giza"),
     controls: egyptControls(port),
     describe: () => describeEgypt(port, m.missing[0] ? label(m.missing[0]) : null),
@@ -273,6 +288,11 @@ export default function AncientEgyptPage() {
         <div className="mb-3 h-20">
           <SceneFailed />
         </div>
+        {place === "nile" && <div className="mb-3 space-y-2">
+          <SeasonSwitch season={season} choose={chooseSeason} />
+          <p className="text-sm" aria-live="polite">{SEASON_VIEW[season]}</p>
+          <NileSection season={season} />
+        </div>}
         {focusedSpot && m.lesson && <FactCards lesson={m.lesson} ids={focusedSpot.facts} />}
         <ul className="grid gap-2">
           {interactables.map((i) => (
@@ -287,11 +307,17 @@ export default function AncientEgyptPage() {
       </div>
     </div>
   );
-  const walk = webgl && view === "walk" && ((place === "giza" && placed && !failed) || place === "interior" || upper !== null);
-  const def = upper ? UPPER_WORLDS[upper] : place === "interior" ? PYRAMID_WORLD : placed?.def;
+  const walk = webgl && view === "walk" && ((place === "giza" && placed && !failed) || place === "interior" || place === "nile" || upper !== null);
+  const def = place === "nile" ? NILE_WORLD : upper ? UPPER_WORLDS[upper] : place === "interior" ? PYRAMID_WORLD : placed?.def;
 
   let scene: JSX.Element;
   if (!webgl) scene = fallback;
+  else if (walk && place === "nile")
+    scene = (
+      <ExplorationCanvas key="egypt-nile" def={NILE_WORLD} interactables={interactables} fallback={fallback} fog={["#e5d8be", 65, 220]} far={330} exposure={1.04}>
+        <NileWalkScene season={season} />
+      </ExplorationCanvas>
+    );
   else if (walk && upper && def)
     scene = (
       <ExplorationCanvas key={upper} def={def} interactables={interactables} fallback={fallback} fog={["#dbcab0", 58, 165]} far={240} exposure={1.03}>
@@ -326,7 +352,12 @@ export default function AncientEgyptPage() {
     );
 
   const toolbar =
-    place === "giza" ? (
+    place === "nile" && webgl ? (
+      <button className="chip chip-off" onClick={() => setView(view === "walk" ? "model" : "walk")}>
+        {view === "walk" ? <Eye size={14} aria-hidden /> : <Footprints size={14} aria-hidden />}
+        {view === "walk" ? "Valley overview" : "Back to the village"}
+      </button>
+    ) : place === "giza" ? (
       <>
         {(["today", "old-kingdom"] as GizaView[]).map((v) => (
           <button key={v} className={`chip ${gizaView === v ? "chip-on" : "chip-off"}`} aria-pressed={gizaView === v} onClick={() => chooseView(v)}>
@@ -438,6 +469,7 @@ export default function AncientEgyptPage() {
     const st = place === "interior" ? STATIONS.find((x) => x.id === id) : undefined;
     return (
       <InspectContent m={m} facts={s?.facts ?? []}>
+        {place === "nile" && <p className="mb-2 text-sm text-amber-100">{SEASON_VIEW[season]}</p>}
         {st?.question && (
           <fieldset className="card-paper text-sm">
             <legend className="px-1 font-semibold text-slate-800">Quick check: {st.question.q}</legend>
@@ -472,12 +504,31 @@ export default function AncientEgyptPage() {
       objective={m.objective}
       toolbar={toolbar}
       offline={m.offline}
-      openRail={place === "nile" || place === "evidence"}
+      openRail={(place === "nile" && view === "model") || place === "evidence"}
       scene={scene}
-      hud={walk && def ? <><ExplorationHUD key={def.id} def={def} interactables={interactables} inspect={inspect} objective={place === "giza" || upper ? objective : null} visited={m.visited} map={place === "interior" ? sectionMap : undefined} />{place === "interior" && <PyramidWalkReadout />}</> : undefined}
+      hud={walk && def ? (
+        <>
+          <ExplorationHUD
+            key={def.id}
+            def={def}
+            interactables={interactables}
+            inspect={inspect}
+            objective={place === "giza" || upper ? objective : null}
+            visited={m.visited}
+            map={place === "interior" ? sectionMap : place === "nile" ? (
+              <div>
+                <SeasonSwitch season={season} choose={chooseSeason} />
+                <p className="mt-1 text-xs" aria-live="polite">{SEASON_VIEW[season]}</p>
+              </div>
+            ) : undefined}
+          />
+          {place === "interior" && <PyramidWalkReadout />}
+          {place === "nile" && <NileWalkControls season={season} choose={chooseSeason} />}
+        </>
+      ) : undefined}
       companionSignal={m.guide.feedback}
       rail={rail}
-      companion={<Companion m={m} intro={upper ? UPPER_WORLDS[upper].intro : place === "interior" ? "Take your time. Inspect each passage and chamber, and I will ask you about the one you are in." : "Explore the plateau. When you inspect a monument, I will ask you about it."} />}
+      companion={<Companion m={m} intro={place === "nile" ? NILE_WORLD.intro : upper ? UPPER_WORLDS[upper].intro : place === "interior" ? "Take your time. Inspect each passage and chamber, and I will ask you about the one you are in." : "Explore the plateau. When you inspect a monument, I will ask you about it."} />}
     />
   );
 }

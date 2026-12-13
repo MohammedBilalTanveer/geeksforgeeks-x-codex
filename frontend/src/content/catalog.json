@@ -546,7 +546,7 @@
    "module": "egypt",
    "route": "/history/ancient-egypt?place=nile",
    "status": "available",
-   "world_id": null,
+   "world_id": "egypt-nile",
    "tour_id": null,
    "start_waypoint": null,
    "aliases": [
@@ -990,6 +990,24 @@
    {
     "id": "south",
     "label": "South-west viewpoint"
+   }
+  ],
+  "egypt-nile": [
+   {
+    "id": "village",
+    "label": "Village lane"
+   },
+   {
+    "id": "fields",
+    "label": "Farm path"
+   },
+   {
+    "id": "landing",
+    "label": "River landing"
+   },
+   {
+    "id": "granary",
+    "label": "Grain store"
    }
   ],
   "karnak": [

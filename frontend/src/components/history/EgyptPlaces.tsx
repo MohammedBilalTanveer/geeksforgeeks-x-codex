@@ -9,7 +9,7 @@ const EGYPT_PLACES = [
   { id: "interior", name: "Great Pyramid", detail: "Passages and chambers" },
   { id: "karnak", name: "Karnak Hypostyle Hall", detail: "Papyrus columns at Luxor" },
   { id: "aswan", name: "Aswan Obelisk Quarry", detail: "The unfinished monolith" },
-  { id: "nile", name: "Nile Valley", detail: "Explore the flood seasons" },
+  { id: "nile", name: "Nile Valley", detail: "Village, fields and flood seasons" },
 ] as const;
 
 export function EgyptPlaces({ current }: { current: string }) {

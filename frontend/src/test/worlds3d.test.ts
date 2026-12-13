@@ -6,6 +6,7 @@ import offline from "../content/offline/lessons.json";
 import { offlineElectricity, offlineGuide, offlineLesson } from "../features/tutor/offlineTutor";
 import { DHOLAVIRA_WALK_SPOTS, DHOLAVIRA_WORLD, SANCHI_WALK_SPOTS, SANCHI_WORLD } from "../worlds/IndiaSiteWorlds";
 import { GIZA_SPOTS, PYRAMID_SPOTS, PYRAMID_WORLD } from "../worlds/EgyptWorlds";
+import { NILE_SPOTS, NILE_WORLD, WATER_LEVEL, nileHeight } from "../worlds/NileValley";
 import { UPPER_SPOTS } from "../worlds/UpperEgypt";
 import { LAB } from "../worlds/LabWorld";
 import { MOHENJO, MOHENJO_SPOTS } from "../worlds/MohenjoDaroWorld";
@@ -52,6 +53,23 @@ describe("walkable worlds and lessons agree", () => {
     for (const id of missions) for (const v of l.missions.find((m) => m.id === id)!.required_visits) if (!v.includes(":")) expect(ids, v).toContain(v);
     const facts = l.facts.map((f) => f.id);
     for (const s of spots) for (const f of s.facts) expect(facts, `${s.id}: ${f}`).toContain(f);
+  });
+  it("the Nile floods the fields, leaves the raised path dry and keeps the village stops reachable", () => {
+    for (let x = -21; x <= 24; x += 0.5) expect(nileHeight(x, 0)).toBeGreaterThan(WATER_LEVEL.akhet);
+    for (const x of [-15, -5, 4]) for (const z of [-28, -10, 9, 26]) {
+      expect(nileHeight(x, z)).toBeLessThan(WATER_LEVEL.akhet);
+      expect(nileHeight(x, z)).toBeGreaterThan(WATER_LEVEL.peret);
+    }
+    expect(WATER_LEVEL.shemu).toBeLessThan(WATER_LEVEL.peret);
+    const facts = lessons["history-ancient-egypt"].facts.map((fact) => fact.id);
+    for (const spot of NILE_SPOTS) {
+      expect(NILE_WORLD.waypoints.some((w) => w.id === spot.id)).toBe(true);
+      for (const id of spot.facts) expect(facts).toContain(id);
+    }
+    for (const { pos: [x, y, z] } of [NILE_WORLD.spawn, ...NILE_WORLD.waypoints]) {
+      expect(y).toBeGreaterThan(WATER_LEVEL.akhet);
+      expect(Math.abs(y - nileHeight(x, z))).toBeLessThan(0.45);
+    }
   });
   it("the pyramid has no invented rooms: spots are documented places, and voids are not walkable", () => {
     expect(PYRAMID_SPOTS.map((s) => s.id).sort()).toEqual(["ante", "ascending", "descending", "entrance", "exit", "gallery", "kings", "plugs", "queens", "subterranean", "tunnel", "tunnel-exit"]);

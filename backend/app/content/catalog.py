@@ -113,7 +113,7 @@ TOPICS: tuple[Topic, ...] = (
           aliases=("aswan", "obelisk quarry", "unfinished obelisk", "aswan quarry")),
     Topic("history.egypt.nile", "The Nile valley", "history", "egypt", "/history/ancient-egypt?place=nile",
           "The Nile's yearly flood left fertile black silt, so Egyptian farming followed three seasons: flood, growing and harvest.",
-          lesson_id="history-ancient-egypt", aliases=("nile", "nile river", "river nile", "nile flood", "akhet", "kemet",
+          lesson_id="history-ancient-egypt", world_id="egypt-nile", aliases=("nile", "nile river", "river nile", "nile flood", "akhet", "kemet",
                    "neel nadi", "नील नदी", "नील", "ನೈಲ್", "நைல்", "నైలు", "నైల్"), spoken="the Nile valley"),
     Topic("history.egypt.evidence", "How do we know? (Egypt evidence)", "history", "egypt", "/history/ancient-egypt?place=evidence",
           "Sort claims about the pyramids into evidence, interpretation and unsupported ideas.",
@@ -221,6 +221,12 @@ WORLD_WAYPOINTS: dict[str, tuple[Waypoint, ...]] = {
         Waypoint("cemeteries", "Western mastaba field", ("mastaba", "mastabas", "cemetery", "tombs")),
         Waypoint("workers", "Workers' town", ("workers town", "workers' town", "workers", "lost city", "मजदूरों", "ಕಾರ್ಮಿಕ", "தொழிலாளர்", "కార్మిక")),
         Waypoint("south", "South-west viewpoint", ("viewpoint", "all three pyramids")),
+    ),
+    "egypt-nile": (
+        Waypoint("village", "Village lane", ("village", "village lane")),
+        Waypoint("fields", "Farm path", ("farm", "farm path", "fields")),
+        Waypoint("landing", "River landing", ("riverbank", "river landing", "landing")),
+        Waypoint("granary", "Grain store", ("grain store", "granary")),
     ),
     "karnak": (
         Waypoint("nave", "Central aisle", ("central aisle", "nave")),
