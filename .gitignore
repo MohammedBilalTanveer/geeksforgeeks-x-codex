@@ -20,3 +20,6 @@ backend/data/*.sqlite*
 .vercel
 playwright-report/
 test-results/
+BUILD_GUIDE
+SEEKHSCAPE.mp4
+deploy/
